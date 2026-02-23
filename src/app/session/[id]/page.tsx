@@ -5,6 +5,7 @@ import { Send, User as UserIcon, ShieldAlert, Lock } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { db } from "@/lib/firebase";
 import { doc, getDoc, collection, addDoc, serverTimestamp, query, where, orderBy, onSnapshot } from "firebase/firestore";
+import { uniqueNamesGenerator, adjectives, names } from 'unique-names-generator';
 
 export default function SessionPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
@@ -15,6 +16,15 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
     const [loading, setLoading] = useState(true);
     const [userQuestions, setUserQuestions] = useState<any[]>([]);
     const [approvedQuestions, setApprovedQuestions] = useState<any[]>([]);
+    const [randomName, setRandomName] = useState("");
+
+    useEffect(() => {
+        setRandomName(uniqueNamesGenerator({
+            dictionaries: [adjectives, names],
+            separator: ' ',
+            style: 'capital'
+        }));
+    }, []);
 
     useEffect(() => {
         if (!session) return;
@@ -80,7 +90,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
             await addDoc(collection(db, "questions"), {
                 sessionId: session.id,
                 userId: user.uid,
-                userName: user.displayName || user.email,
+                userName: randomName,
                 text: question,
                 status: 'Pending',
                 createdAt: serverTimestamp()
@@ -90,6 +100,11 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
             setTimeout(() => {
                 setQuestion("");
                 setIsSubmitted(false);
+                setRandomName(uniqueNamesGenerator({
+                    dictionaries: [adjectives, names],
+                    separator: ' ',
+                    style: 'capital'
+                }));
             }, 3000);
         } catch (error) {
             console.error("Error submitting question:", error);
@@ -184,7 +199,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                                         id="question"
                                         value={question}
                                         onChange={(e) => setQuestion(e.target.value)}
-                                        placeholder="Type your question for the speaker..."
+                                        placeholder="Type your question for the speaker... (Anonymous)"
                                         className="w-full h-full min-h-[150px] bg-zinc-900 border border-zinc-700/50 rounded-lg p-4 text-white focus:outline-none focus:border-[#ffaa00] transition-all font-mono resize-none relative z-10"
                                         required
                                     />
@@ -192,7 +207,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
 
                                 <div className="flex items-center justify-between mt-2">
                                     <span className="text-xs text-gray-400 font-mono">
-                                        ASKING AS: <span className="text-white">{user.displayName || user.email}</span>
+                                        ASKING AS: <span className="text-white">{randomName}</span>
                                     </span>
                                     <button
                                         type="submit"
@@ -260,7 +275,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                                 {approvedQuestions.map((q) => (
                                     <div key={q.id} className="bg-green-500/10 border border-green-500/30 rounded p-3 text-sm">
                                         <div className="flex justify-between items-start mb-2">
-                                            <span className="text-gray-300 font-bold font-mono text-xs text-green-400">Anonymous asks:</span>
+                                            <span className="text-gray-300 font-bold font-mono text-xs text-green-400">{q.userName || "Anonymous"} asks:</span>
                                         </div>
                                         <p className="text-gray-200 font-inter">{q.text}</p>
                                     </div>
