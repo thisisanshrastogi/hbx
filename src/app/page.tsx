@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="h-full w-full flex flex-col items-center justify-center text-center p-8">
 
-      <div className="w-32 h-32 mb-8 mt-50 relative flex items-center justify-center">
+      <div className="w-32 h-32 mb-8 mt-50 md:mt-0 relative flex items-center justify-center">
         <div className="absolute inset-0 bg-orange-500/20 rounded-full pointer-events-none" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
