@@ -1,0 +1,755 @@
+[debug] [2026-02-23T19:32:08.295Z] ----------------------------------------------------------------------
+[debug] [2026-02-23T19:32:08.297Z] Command:       /home/blackdronzer/.nvm/versions/node/v24.10.0/bin/node /home/blackdronzer/.nvm/versions/node/v24.10.0/bin/firebase deploy --only hosting
+[debug] [2026-02-23T19:32:08.297Z] CLI Version:   15.6.0
+[debug] [2026-02-23T19:32:08.297Z] Platform:      linux
+[debug] [2026-02-23T19:32:08.297Z] Node Version:  v24.10.0
+[debug] [2026-02-23T19:32:08.297Z] Time:          Tue Feb 24 2026 01:02:08 GMT+0530 (India Standard Time)
+[debug] [2026-02-23T19:32:08.297Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-02-23T19:32:08.919Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-23T19:32:08.919Z] > authorizing via signed-in user (ansh23bcs151@iiitkottayam.ac.in)
+[debug] [2026-02-23T19:32:08.919Z] [iam] checking project howibuiltx for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-02-23T19:32:08.920Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:08.920Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:08.921Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions [none]
+[debug] [2026-02-23T19:32:08.921Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:08.921Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-02-23T19:32:10.376Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions 200
+[debug] [2026-02-23T19:32:10.377Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-02-23T19:32:10.377Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:10.377Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:10.377Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/howibuiltx [none]
+[debug] [2026-02-23T19:32:10.880Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/howibuiltx 200
+[debug] [2026-02-23T19:32:10.880Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/howibuiltx {"projectId":"howibuiltx","projectNumber":"962961787753","displayName":"HowIBuiltX","name":"projects/howibuiltx","resources":{"hostingSite":"howibuiltx"},"state":"ACTIVE","etag":"1_dc8c79c4-992c-4c3e-831d-5f41fbdbfc69"}
+[debug] [2026-02-23T19:32:11.487Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:11.487Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:11.487Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites pageToken=&pageSize=10
+[debug] [2026-02-23T19:32:12.621Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites 200
+[debug] [2026-02-23T19:32:12.622Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites {"sites":[{"name":"projects/howibuiltx/sites/howibuiltx","defaultUrl":"https://howibuiltx.web.app","appId":"1:962961787753:web:7980cc0ba536472b704bf8","type":"DEFAULT_SITE"}]}
+[debug] [2026-02-23T19:32:12.622Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:12.623Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:12.623Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:962961787753:web:7980cc0ba536472b704bf8/config [none]
+[debug] [2026-02-23T19:32:13.758Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:962961787753:web:7980cc0ba536472b704bf8/config 200
+[debug] [2026-02-23T19:32:13.759Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:962961787753:web:7980cc0ba536472b704bf8/config {"projectId":"howibuiltx","appId":"1:962961787753:web:7980cc0ba536472b704bf8","storageBucket":"howibuiltx.firebasestorage.app","apiKey":"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A","authDomain":"howibuiltx.firebaseapp.com","messagingSenderId":"962961787753","measurementId":"G-PTBEHJ3Z69","projectNumber":"962961787753","version":"2"}
+[info] 
+   Thank you for trying our early preview of Next.js support on Firebase Hosting.
+   During the preview, support is best-effort and breaking changes can be expected. Proceed with caution.
+   The integration is known to work with Next.js version 12 - 15.0. You may encounter errors.
+
+   Documentation: https://firebase.google.com/docs/hosting/frameworks/nextjs
+   File a bug: https://github.com/firebase/firebase-tools/issues/new?template=bug_report.md
+   Submit a feature request: https://github.com/firebase/firebase-tools/issues/new?template=feature_request.md
+
+   We'd love to learn from you. Express your interest in helping us shape the future of Firebase Hosting: https://goo.gle/41enW5X
+
+[debug] [2026-02-23T19:32:15.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:15.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:15.231Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites/howibuiltx [none]
+[debug] [2026-02-23T19:32:15.779Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites/howibuiltx 200
+[debug] [2026-02-23T19:32:15.779Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites/howibuiltx {"name":"projects/howibuiltx/sites/howibuiltx","defaultUrl":"https://howibuiltx.web.app","appId":"1:962961787753:web:7980cc0ba536472b704bf8","type":"DEFAULT_SITE"}
+[info] ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /home/blackdronzer/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /home/blackdronzer/Documents/CollegeProject/hbx/package-lock.json
+
+
+[info] ▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+[info] 
+
+[info]   Creating an optimized production build ...
+
+[info] ✓ Compiled successfully in 2.8s
+
+[info]   Running TypeScript ...
+
+[info]   Collecting page data using 15 workers ...
+
+[info]   Generating static pages using 15 workers (0/6) ...
+
+[info]   Generating static pages using 15 workers (1/6) 
+
+[info]   Generating static pages using 15 workers (2/6) 
+
+[info]   Generating static pages using 15 workers (4/6) 
+
+[info] ✓ Generating static pages using 15 workers (6/6) in 495.8ms
+
+[info]   Finalizing page optimization ...
+
+[info] 
+
+[info] Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ƒ /api/upload
+└ ƒ /session/[id]
+
+
+
+[info] ○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+[info] Building a Cloud Function to run this application. This is needed due to:
+[info]  • non-static component /api/upload/route
+[info]  • non-static component /session/[id]/page
+[info] 
+[debug] [2026-02-23T19:32:23.789Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:23.789Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:23.790Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites/howibuiltx [none]
+[debug] [2026-02-23T19:32:24.821Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites/howibuiltx 200
+[debug] [2026-02-23T19:32:24.822Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/howibuiltx/sites/howibuiltx {"name":"projects/howibuiltx/sites/howibuiltx","defaultUrl":"https://howibuiltx.web.app","appId":"1:962961787753:web:7980cc0ba536472b704bf8","type":"DEFAULT_SITE"}
+[debug] [2026-02-23T19:32:27.130Z] [web frameworks] effective firebase.json:  {
+  "hosting": [
+    {
+      "source": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "frameworksBackend": {
+        "region": "us-central1"
+      },
+      "site": "howibuiltx",
+      "rewrites": [
+        {
+          "source": "/**",
+          "function": {
+            "functionId": "ssrhowibuiltx",
+            "region": "us-central1",
+            "pinTag": true
+          }
+        }
+      ],
+      "redirects": [],
+      "headers": [
+        {
+          "source": "/_global-error",
+          "headers": [
+            {
+              "key": "x-nextjs-stale-time",
+              "value": "300"
+            },
+            {
+              "key": "x-nextjs-prerender",
+              "value": "1"
+            },
+            {
+              "key": "x-next-cache-tags",
+              "value": "_N_T_/layout,_N_T_/_global-error/layout,_N_T_/_global-error/page,_N_T_/_global-error"
+            }
+          ]
+        },
+        {
+          "source": "/_not-found",
+          "headers": [
+            {
+              "key": "x-nextjs-stale-time",
+              "value": "300"
+            },
+            {
+              "key": "x-nextjs-prerender",
+              "value": "1"
+            },
+            {
+              "key": "x-next-cache-tags",
+              "value": "_N_T_/layout,_N_T_/_not-found/layout,_N_T_/_not-found/page,_N_T_/_not-found"
+            }
+          ]
+        },
+        {
+          "source": "/admin",
+          "headers": [
+            {
+              "key": "x-nextjs-stale-time",
+              "value": "300"
+            },
+            {
+              "key": "x-nextjs-prerender",
+              "value": "1"
+            },
+            {
+              "key": "x-next-cache-tags",
+              "value": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/page,_N_T_/admin"
+            }
+          ]
+        },
+        {
+          "source": "/favicon.ico",
+          "headers": [
+            {
+              "key": "cache-control",
+              "value": "public, max-age=0, must-revalidate"
+            },
+            {
+              "key": "content-type",
+              "value": "image/x-icon"
+            },
+            {
+              "key": "x-next-cache-tags",
+              "value": "_N_T_/layout,_N_T_/favicon.ico/layout,_N_T_/favicon.ico/route,_N_T_/favicon.ico"
+            }
+          ]
+        },
+        {
+          "source": "/**/*.[jt]s",
+          "headers": [
+            {
+              "key": "Set-Cookie",
+              "value": "__FIREBASE_DEFAULTS__=eyJjb25maWciOnsicHJvamVjdElkIjoiaG93aWJ1aWx0eCIsImFwcElkIjoiMTo5NjI5NjE3ODc3NTM6d2ViOjc5ODBjYzBiYTUzNjQ3MmI3MDRiZjgiLCJzdG9yYWdlQnVja2V0IjoiaG93aWJ1aWx0eC5maXJlYmFzZXN0b3JhZ2UuYXBwIiwiYXBpS2V5IjoiQUl6YVN5Q3hTdzBkRDJhNU54cFhWakQxUVdYdTlFd3dlQ0FHbV9BIiwiYXV0aERvbWFpbiI6Imhvd2lidWlsdHguZmlyZWJhc2VhcHAuY29tIiwibWVzc2FnaW5nU2VuZGVySWQiOiI5NjI5NjE3ODc3NTMiLCJtZWFzdXJlbWVudElkIjoiRy1QVEJFSEozWjY5IiwicHJvamVjdE51bWJlciI6Ijk2Mjk2MTc4Nzc1MyIsInZlcnNpb24iOiIyIn0sIl9hdXRoVG9rZW5TeW5jVVJMIjoiL19fc2Vzc2lvbiJ9; SameSite=Strict; Expires=2028-01-19T06:12:27.129Z; Path=/;"
+            }
+          ]
+        }
+      ],
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "public": ".firebase/howibuiltx/hosting",
+      "webFramework": "next_ssr"
+    }
+  ],
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    },
+    {
+      "source": ".firebase/howibuiltx/functions",
+      "codebase": "firebase-frameworks-howibuiltx"
+    }
+  ]
+}
+[debug] [2026-02-23T19:32:27.130Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-23T19:32:27.130Z] > authorizing via signed-in user (ansh23bcs151@iiitkottayam.ac.in)
+[debug] [2026-02-23T19:32:27.130Z] [iam] checking project howibuiltx for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2026-02-23T19:32:27.130Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:27.130Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:27.130Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions [none]
+[debug] [2026-02-23T19:32:27.130Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:27.130Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2026-02-23T19:32:28.497Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions 200
+[debug] [2026-02-23T19:32:28.497Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2026-02-23T19:32:28.498Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:28.498Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:28.498Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v1/projects/howibuiltx/locations/-/functions [none]
+[debug] [2026-02-23T19:32:29.510Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v1/projects/howibuiltx/locations/-/functions 200
+[debug] [2026-02-23T19:32:29.510Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v1/projects/howibuiltx/locations/-/functions {}
+[debug] [2026-02-23T19:32:29.511Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:29.511Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:29.511Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/-/functions filter=environment%3D%22GEN_2%22
+[debug] [2026-02-23T19:32:31.262Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/-/functions 200
+[debug] [2026-02-23T19:32:31.262Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/-/functions {}
+[info] i  hosting: The following function(s) are pinned to site howibuiltx and will be deployed as well: ssrhowibuiltx 
+[info] 
+[info] === Deploying to 'howibuiltx'...
+[info] 
+[info] i  deploying functions, hosting 
+[debug] [2026-02-23T19:32:31.265Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:31.265Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:31.266Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudresourcemanager.googleapis.com [none]
+[debug] [2026-02-23T19:32:31.266Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudresourcemanager.googleapis.com  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:33.002Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudresourcemanager.googleapis.com 200
+[debug] [2026-02-23T19:32:33.003Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudresourcemanager.googleapis.com [omitted]
+[debug] [2026-02-23T19:32:33.009Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:33.009Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:33.010Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx [none]
+[debug] [2026-02-23T19:32:33.322Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx 200
+[debug] [2026-02-23T19:32:33.322Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx {"projectNumber":"962961787753","projectId":"howibuiltx","lifecycleState":"ACTIVE","name":"HowIBuiltX","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-02-23T16:54:44.455536Z","parent":{"type":"organization","id":"484048810296"}}
+[info] i  functions: preparing codebase firebase-frameworks-howibuiltx for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[debug] [2026-02-23T19:32:33.323Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:33.323Z] Checked if tokens are valid: true, expires at: 1771877415196
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2026-02-23T19:32:33.323Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:33.323Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:33.323Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com [none]
+[debug] [2026-02-23T19:32:33.323Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:33.324Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com [none]
+[debug] [2026-02-23T19:32:33.324Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:34.956Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com 200
+[debug] [2026-02-23T19:32:34.956Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com [omitted]
+[warn] ⚠  functions: missing required API cloudbuild.googleapis.com. Enabling now... 
+[debug] [2026-02-23T19:32:34.958Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:34.958Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:34.958Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com:enable [none]
+[debug] [2026-02-23T19:32:34.958Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com:enable  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:35.153Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com 200
+[debug] [2026-02-23T19:32:35.153Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com [omitted]
+[warn] ⚠  artifactregistry: missing required API artifactregistry.googleapis.com. Enabling now... 
+[debug] [2026-02-23T19:32:35.154Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:35.154Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:35.154Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com:enable [none]
+[debug] [2026-02-23T19:32:35.154Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com:enable  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:36.791Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com:enable 200
+[debug] [2026-02-23T19:32:36.791Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/cloudbuild.googleapis.com:enable [omitted]
+[debug] [2026-02-23T19:32:36.825Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com:enable 200
+[debug] [2026-02-23T19:32:36.825Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/artifactregistry.googleapis.com:enable [omitted]
+[debug] [2026-02-23T19:32:46.830Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:46.831Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:46.831Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/howibuiltx/adminSdkConfig [none]
+[debug] [2026-02-23T19:32:47.435Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/howibuiltx/adminSdkConfig 200
+[debug] [2026-02-23T19:32:47.436Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/howibuiltx/adminSdkConfig {"projectId":"howibuiltx","storageBucket":"howibuiltx.firebasestorage.app"}
+[debug] [2026-02-23T19:32:47.436Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:47.436Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:47.437Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/howibuiltx/configs [none]
+[debug] [2026-02-23T19:32:48.156Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/howibuiltx/configs 200
+[debug] [2026-02-23T19:32:48.156Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/howibuiltx/configs {}
+[debug] [2026-02-23T19:32:48.157Z] Validating nodejs source
+[warn] ⚠  functions: package.json indicates an outdated version of firebase-functions. Please upgrade using npm install --save firebase-functions@latest in your functions directory. 
+[warn] ⚠  functions: Please note that there will be breaking changes when you upgrade. 
+[debug] [2026-02-23T19:32:48.981Z] > [functions] package.json contents: {
+  "name": "hbx",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "cloudinary": "^2.9.0",
+    "firebase": "^12.9.0",
+    "lucide-react": "^0.575.0",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "firebase-frameworks": "^0.11.0",
+    "firebase-functions": "^6.0.1",
+    "firebase-admin": "^11.11.1"
+  },
+  "main": "server.js",
+  "engines": {
+    "node": "24"
+  }
+}
+[debug] [2026-02-23T19:32:48.981Z] Building nodejs source
+[info] i  functions: Loading and analyzing source code for codebase firebase-frameworks-howibuiltx to determine what to deploy 
+[debug] [2026-02-23T19:32:48.981Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-02-23T19:32:48.984Z] Found firebase-functions binary at '/home/blackdronzer/Documents/CollegeProject/hbx/.firebase/howibuiltx/functions/node_modules/.bin/firebase-functions'
+[info] Serving at port 8243
+
+[debug] [2026-02-23T19:32:49.137Z] Got response from /__/functions.yaml {"endpoints":{"ssrhowibuiltx":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","region":["us-central1"],"labels":{},"httpsTrigger":{},"entryPoint":"ssrhowibuiltx"}},"specVersion":"v1alpha1","requiredAPIs":[],"extensions":{}}
+[info] i  extensions: ensuring required API firebaseextensions.googleapis.com is enabled... 
+[debug] [2026-02-23T19:32:53.159Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:53.159Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:53.159Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com [none]
+[debug] [2026-02-23T19:32:53.159Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:54.869Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com 200
+[debug] [2026-02-23T19:32:54.869Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com [omitted]
+[warn] ⚠  extensions: missing required API firebaseextensions.googleapis.com. Enabling now... 
+[debug] [2026-02-23T19:32:54.870Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:54.870Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:32:54.870Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com:enable [none]
+[debug] [2026-02-23T19:32:54.870Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com:enable  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:32:56.539Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com:enable 200
+[debug] [2026-02-23T19:32:56.540Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/howibuiltx/services/firebaseextensions.googleapis.com:enable [omitted]
+[debug] [2026-02-23T19:33:06.545Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-23T19:33:06.545Z] > authorizing via signed-in user (ansh23bcs151@iiitkottayam.ac.in)
+[debug] [2026-02-23T19:33:06.545Z] [iam] checking project howibuiltx for permissions ["firebase.projects.get","firebaseextensions.instances.list"]
+[debug] [2026-02-23T19:33:06.545Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:06.545Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:06.546Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions [none]
+[debug] [2026-02-23T19:33:06.546Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:33:06.546Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[debug] [2026-02-23T19:33:07.914Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions 200
+[debug] [2026-02-23T19:33:07.915Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[debug] [2026-02-23T19:33:07.915Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:07.915Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:07.915Z] >>> [apiv2][query] GET https://firebaseextensions.googleapis.com/v1beta/projects/howibuiltx/instances pageSize=100&pageToken=
+[debug] [2026-02-23T19:33:10.810Z] <<< [apiv2][status] GET https://firebaseextensions.googleapis.com/v1beta/projects/howibuiltx/instances 200
+[debug] [2026-02-23T19:33:10.810Z] <<< [apiv2][body] GET https://firebaseextensions.googleapis.com/v1beta/projects/howibuiltx/instances {}
+[info] i  functions: Loaded environment variables from .env. 
+[info] i  functions: preparing .firebase/howibuiltx/functions directory for uploading... 
+[info] i  functions: packaged /home/blackdronzer/Documents/CollegeProject/hbx/.firebase/howibuiltx/functions (208.9 MB) for uploading 
+[info] i  functions: ensuring required API run.googleapis.com is enabled... 
+[debug] [2026-02-23T19:33:20.145Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:20.145Z] Checked if tokens are valid: true, expires at: 1771877415196
+[info] i  functions: ensuring required API eventarc.googleapis.com is enabled... 
+[debug] [2026-02-23T19:33:20.145Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:20.145Z] Checked if tokens are valid: true, expires at: 1771877415196
+[info] i  functions: ensuring required API pubsub.googleapis.com is enabled... 
+[debug] [2026-02-23T19:33:20.145Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:20.145Z] Checked if tokens are valid: true, expires at: 1771877415196
+[info] i  functions: ensuring required API storage.googleapis.com is enabled... 
+[debug] [2026-02-23T19:33:20.146Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:20.146Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:20.146Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com [none]
+[debug] [2026-02-23T19:33:20.146Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:20.147Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com [none]
+[debug] [2026-02-23T19:33:20.147Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:20.148Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/pubsub.googleapis.com [none]
+[debug] [2026-02-23T19:33:20.148Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/pubsub.googleapis.com  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:20.148Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/storage.googleapis.com [none]
+[debug] [2026-02-23T19:33:20.148Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/storage.googleapis.com  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:21.786Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/pubsub.googleapis.com 200
+[debug] [2026-02-23T19:33:21.786Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/pubsub.googleapis.com [omitted]
+[info] ✔  functions: required API pubsub.googleapis.com is enabled 
+[debug] [2026-02-23T19:33:21.794Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/storage.googleapis.com 200
+[debug] [2026-02-23T19:33:21.794Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/storage.googleapis.com [omitted]
+[info] ✔  functions: required API storage.googleapis.com is enabled 
+[debug] [2026-02-23T19:33:21.805Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com 200
+[debug] [2026-02-23T19:33:21.805Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com [omitted]
+[warn] ⚠  functions: missing required API eventarc.googleapis.com. Enabling now... 
+[debug] [2026-02-23T19:33:21.805Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:21.805Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:21.805Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com:enable [none]
+[debug] [2026-02-23T19:33:21.806Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com:enable  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:21.851Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com 200
+[debug] [2026-02-23T19:33:21.851Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com [omitted]
+[warn] ⚠  functions: missing required API run.googleapis.com. Enabling now... 
+[debug] [2026-02-23T19:33:21.851Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:21.851Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:21.851Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com:enable [none]
+[debug] [2026-02-23T19:33:21.851Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com:enable  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:22.566Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com:enable 200
+[debug] [2026-02-23T19:33:22.566Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/run.googleapis.com:enable [omitted]
+[debug] [2026-02-23T19:33:23.588Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com:enable 200
+[debug] [2026-02-23T19:33:23.588Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/962961787753/services/eventarc.googleapis.com:enable [omitted]
+[info] i  functions: generating the service identity for pubsub.googleapis.com... 
+[debug] [2026-02-23T19:33:33.598Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:33.599Z] Checked if tokens are valid: true, expires at: 1771877415196
+[info] i  functions: generating the service identity for eventarc.googleapis.com... 
+[debug] [2026-02-23T19:33:33.599Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:33.599Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:33.599Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/pubsub.googleapis.com:generateServiceIdentity [none]
+[debug] [2026-02-23T19:33:33.600Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/pubsub.googleapis.com:generateServiceIdentity  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:33.600Z] >>> [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/pubsub.googleapis.com:generateServiceIdentity {}
+[debug] [2026-02-23T19:33:33.606Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/eventarc.googleapis.com:generateServiceIdentity [none]
+[debug] [2026-02-23T19:33:33.606Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/eventarc.googleapis.com:generateServiceIdentity  x-goog-user-project=962961787753
+[debug] [2026-02-23T19:33:33.606Z] >>> [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/eventarc.googleapis.com:generateServiceIdentity {}
+[debug] [2026-02-23T19:33:35.774Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/pubsub.googleapis.com:generateServiceIdentity 200
+[debug] [2026-02-23T19:33:35.774Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/pubsub.googleapis.com:generateServiceIdentity {"name":"operations/finished.DONE_OPERATION","done":true,"response":{"@type":"type.googleapis.com/google.api.serviceusage.v1beta1.ServiceIdentity","email":"service-962961787753@gcp-sa-pubsub.iam.gserviceaccount.com","uniqueId":"118328840230159207207"}}
+[debug] [2026-02-23T19:33:35.774Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/eventarc.googleapis.com:generateServiceIdentity 200
+[debug] [2026-02-23T19:33:35.774Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/962961787753/services/eventarc.googleapis.com:generateServiceIdentity {"name":"operations/finished.DONE_OPERATION","done":true,"response":{"@type":"type.googleapis.com/google.api.serviceusage.v1beta1.ServiceIdentity","email":"service-962961787753@gcp-sa-eventarc.iam.gserviceaccount.com","uniqueId":"114036251836455035865"}}
+[debug] [2026-02-23T19:33:35.776Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:35.776Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:35.776Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx [none]
+[debug] [2026-02-23T19:33:37.201Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx 200
+[debug] [2026-02-23T19:33:37.201Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx {"projectNumber":"962961787753","projectId":"howibuiltx","lifecycleState":"ACTIVE","name":"HowIBuiltX","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-02-23T16:54:44.455536Z","parent":{"type":"organization","id":"484048810296"}}
+[debug] [2026-02-23T19:33:37.202Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:37.202Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:37.202Z] >>> [apiv2][query] GET https://compute.googleapis.com/compute/v1/projects/962961787753 [none]
+[debug] [2026-02-23T19:33:37.715Z] <<< [apiv2][status] GET https://compute.googleapis.com/compute/v1/projects/962961787753 403
+[debug] [2026-02-23T19:33:37.715Z] <<< [apiv2][body] GET https://compute.googleapis.com/compute/v1/projects/962961787753 {"error":{"code":403,"message":"Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","errors":[{"message":"Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","domain":"usageLimits","reason":"accessNotConfigured","extendedHelp":"https://console.developers.google.com"}],"status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"SERVICE_DISABLED","domain":"googleapis.com","metadata":{"service":"compute.googleapis.com","containerInfo":"962961787753","consumer":"projects/962961787753","activationUrl":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753","serviceTitle":"Compute Engine API"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developers console API activation","url":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753"}]}]}}
+[debug] [2026-02-23T19:33:37.717Z] unable to look up default compute service account. Falling back to 962961787753-compute@developer.gserviceaccount.com. Error: {"name":"FirebaseError","children":[],"context":{"body":{"error":{"code":403,"message":"Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","errors":[{"message":"Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","domain":"usageLimits","reason":"accessNotConfigured","extendedHelp":"https://console.developers.google.com"}],"status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"SERVICE_DISABLED","domain":"googleapis.com","metadata":{"service":"compute.googleapis.com","containerInfo":"962961787753","consumer":"projects/962961787753","activationUrl":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753","serviceTitle":"Compute Engine API"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developers console API activation","url":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753"}]}]}},"response":{"statusCode":403}},"exit":1,"message":"Request to https://compute.googleapis.com/compute/v1/projects/962961787753 had HTTP Error: 403, Compute Engine API has not been used in project 962961787753 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=962961787753 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","status":403}
+[debug] [2026-02-23T19:33:37.721Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:37.721Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:37.722Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/howibuiltx/versions [none]
+[debug] [2026-02-23T19:33:37.722Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/howibuiltx/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase","firebase-web-framework":"next_ssr"}}
+[debug] [2026-02-23T19:33:39.467Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/howibuiltx/versions 200
+[debug] [2026-02-23T19:33:39.467Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/howibuiltx/versions {"name":"projects/962961787753/sites/howibuiltx/versions/78a1eee6d4d07c9a","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase","firebase-web-framework":"next_ssr"}}
+[debug] [2026-02-23T19:33:39.468Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:39.468Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:39.469Z] >>> [apiv2][query] GET https://cloudbilling.googleapis.com/v1/projects/howibuiltx/billingInfo [none]
+[debug] [2026-02-23T19:33:40.997Z] <<< [apiv2][status] GET https://cloudbilling.googleapis.com/v1/projects/howibuiltx/billingInfo 200
+[debug] [2026-02-23T19:33:40.997Z] <<< [apiv2][body] GET https://cloudbilling.googleapis.com/v1/projects/howibuiltx/billingInfo {"name":"projects/howibuiltx/billingInfo","projectId":"howibuiltx","billingAccountName":"billingAccounts/010056-096DD7-FCE8A7","billingEnabled":true}
+[debug] [2026-02-23T19:33:40.999Z] [functions] found 1 new HTTP functions, testing setIamPolicy permission...
+[debug] [2026-02-23T19:33:40.999Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:40.999Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:40.999Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions [none]
+[debug] [2026-02-23T19:33:40.999Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions  x-goog-user-project=howibuiltx
+[debug] [2026-02-23T19:33:40.999Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["cloudfunctions.functions.setIamPolicy"]}
+[debug] [2026-02-23T19:33:41.503Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions 200
+[debug] [2026-02-23T19:33:41.503Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/howibuiltx:testIamPermissions {"permissions":["cloudfunctions.functions.setIamPolicy"]}
+[debug] [2026-02-23T19:33:41.503Z] [functions] found setIamPolicy permission, proceeding with deploy
+[debug] [2026-02-23T19:33:41.505Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:41.505Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:33:41.505Z] >>> [apiv2][query] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions:generateUploadUrl [none]
+[debug] [2026-02-23T19:33:43.965Z] <<< [apiv2][status] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions:generateUploadUrl 200
+[debug] [2026-02-23T19:33:43.965Z] <<< [apiv2][body] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions:generateUploadUrl {"uploadUrl":"https://storage.googleapis.com/gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com/86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip?GoogleAccessId=service-962961787753@gcf-admin-robot.iam.gserviceaccount.com&Expires=1771877023&Signature=FqIfEHXZcf6JaSeVVhDZuip683WLnZyOnjvAoA38SdCvgiAiFheDfap8DaVkj5zOkWXuiTraO51mzYtuSBEMCrifNuz0JEETXsTENcmHUDV1K73iw2LzArRmkN75kv3gJHO5HYnkEvDjfgRJtwRVmFQq80ygg05YXEvpr%2Fr%2FWzL6tMgMun7mfIFVOgYZjvu7w7ONhMpciDIaJoXPsoERMrBgehROiwBayb2QjeGUcGNUNwcvoJi%2BwyHHwhPU3sTETnPOZ2z7qXn9mXYyyH%2FpiXK49B11pO9GD2DI4xaC1BNct7hcK7giHyFzT6zEQfJr6QritqUotQhHyS%2BRSLlQ2Q%3D%3D","storageSource":{"bucket":"gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com","object":"86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip"}}
+[debug] [2026-02-23T19:33:43.967Z] >>> [apiv2][query] PUT https://storage.googleapis.com/gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com/86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip GoogleAccessId=service-962961787753%40gcf-admin-robot.iam.gserviceaccount.com&Expires=1771877023&Signature=FqIfEHXZcf6JaSeVVhDZuip683WLnZyOnjvAoA38SdCvgiAiFheDfap8DaVkj5zOkWXuiTraO51mzYtuSBEMCrifNuz0JEETXsTENcmHUDV1K73iw2LzArRmkN75kv3gJHO5HYnkEvDjfgRJtwRVmFQq80ygg05YXEvpr%2Fr%2FWzL6tMgMun7mfIFVOgYZjvu7w7ONhMpciDIaJoXPsoERMrBgehROiwBayb2QjeGUcGNUNwcvoJi%2BwyHHwhPU3sTETnPOZ2z7qXn9mXYyyH%2FpiXK49B11pO9GD2DI4xaC1BNct7hcK7giHyFzT6zEQfJr6QritqUotQhHyS%2BRSLlQ2Q%3D%3D
+[debug] [2026-02-23T19:33:43.967Z] >>> [apiv2][body] PUT https://storage.googleapis.com/gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com/86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip [stream]
+[debug] [2026-02-23T19:34:01.881Z] <<< [apiv2][status] PUT https://storage.googleapis.com/gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com/86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip 200
+[debug] [2026-02-23T19:34:01.881Z] <<< [apiv2][body] PUT https://storage.googleapis.com/gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com/86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip [omitted]
+[info] ✔  functions: .firebase/howibuiltx/functions source uploaded successfully 
+[info] i  hosting[howibuiltx]: beginning deploy... 
+[info] i  hosting[howibuiltx]: found 43 files in .firebase/howibuiltx/hosting 
+[debug] [2026-02-23T19:34:01.898Z] [hosting] uploading with 200 concurrency
+[debug] [2026-02-23T19:34:01.898Z] [hosting] hash cache [LmZpcmViYXNlL2hvd2lidWlsdHgvaG9zdGluZw] not populated
+[debug] [2026-02-23T19:34:01.935Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:01.935Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:01.936Z] [hosting] hash cache [LmZpcmViYXNlL2hvd2lidWlsdHgvaG9zdGluZw] stored for 43 files
+[debug] [2026-02-23T19:34:01.936Z] [hosting][hash queue][FINAL] {"max":34,"min":10,"avg":11.930232558139535,"active":0,"complete":43,"success":43,"errored":0,"retried":0,"total":43,"elapsed":38}
+[debug] [2026-02-23T19:34:01.936Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/962961787753/sites/howibuiltx/versions/78a1eee6d4d07c9a:populateFiles [none]
+[debug] [2026-02-23T19:34:01.936Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/962961787753/sites/howibuiltx/versions/78a1eee6d4d07c9a:populateFiles {"files":{"/next.svg":"181fa108bff84137e92c71370f54f0f918257d72471f3f4c396af9773af3da2b","/window.svg":"ba7b3f63b42200bf802d94850c49bc8cef1d0bdb2b70353f4532822765703426","/file.svg":"27901bd0b6a4d85ec10e16b6953df4f5dcbeb5a8fd7f68d0ff18b9b85f90b2bb","/index.html":"acecb7469a826bebc2f5765f363f560ffd677cffa4b22729f792a29bafbff9ee","/admin.html":"9758ccc897870a175d9a8b938e59f3c6e28efdfc0bc65ad79985617fef03ff6e","/vercel.svg":"4e5d8a3c607fab92ddd63ce0fe25c7bde485d5900e8dd240fd6ae7ba787108b7","/globe.svg":"66301814319b70818031fea043afbe8a63afcc52cf7c5887482ce54563d6c467","/500.html":"cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533","/_global-error.html":"cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533","/_not-found.html":"9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4","/_next/static/woLSshfDqJ0JqeK8i2Lsf/_ssgManifest.js":"d8d8790f4e673a23bec506f00699bed8a258ac0e4965bb1ca8598172cfc0ec97","/_next/static/woLSshfDqJ0JqeK8i2Lsf/_clientMiddlewareManifest.json":"d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f","/_next/static/woLSshfDqJ0JqeK8i2Lsf/_buildManifest.js":"eadf3650017b2094542d95eeda190a7ef5689624c557c1c1ae4d5a0d53057195","/404.html":"9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4","/_next/static/media/ad66f9afd8947f86-s.7a40eb73.woff2":"85a49f18c048badcfe02e379fad4c9e9f49474ed05f94500ee59ebd181b25a4d","/favicon.ico":"95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb","/_next/static/media/2bbe8d2671613f1f-s.76dcb0b2.woff2":"452e9417356ae0f138dead31eec404c2777d810cfb8a1b7934f7a4a619de5992","/_next/static/media/favicon.0b3bf435.ico":"95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb","/fonts/Preandory-Regular.woff":"37d165a0e12fd3e43e2ea1ff0ea477fdfd0110f23557d7e519a20582b3a3a238","/_next/static/media/14e23f9b59180572-s.9c448f3c.woff2":"b0fbf8c8c79f214d9fbe6edc5ae65a5856245441fe1f554066a5791f5b339e50","/_next/static/chunks/turbopack-7cb2bd65591df822.js":"bc170f5ef69c85ce38f3976dece1c16b86cff812a4c7ce683d1113a7bc6ac591","/_next/static/chunks/99ce6ae46128826f.js":"edb326e9c4fe2c52af00562f59980db399a6cb7ca4eb8f534666236b8896376d","/_next/static/chunks/c02b2b1bf13004b4.js":"dafcada56120d87abc508e5b8392e3d88e7a6adc36845beb06bfd02eb45dc804","/_next/static/chunks/a29c6880baf90fe3.js":"be001f27e134691cfef22f9d711c718b14cad3be1c55a1f27755854485ea6916","/_next/static/chunks/643bd2d50b4f4f96.js":"85c6ecaefe817bc46406fd7fb8efa5935f7f46d1af00d9d6942b971567ba2058","/_next/static/chunks/9890043664183380.css":"c0726e63ad693bc35864ab69c7ba138ec2b40f71d5a8cd7054959f2ca31eb95c","/_next/static/chunks/61e99385debe6631.js":"a2f953f98cb95cbd0cae14d449ec71a3242a1fae978cb045091b7b588bfb5a48","/_next/static/chunks/49e8c73eb61e2599.js":"b87bbe4933fb1d13e727a3567c4a26926368883b61f707425aa99efdaa2b19fc","/_next/static/chunks/16ded26a81d7fd06.js":"3224342f171b42ef04c3536dd1cc313b23232cec943ed77cf78e4f9cf2a1c117","/_next/static/media/b49b0d9b851e4899-s.4f3fa681.woff2":"aeb303ec4bceab62478ab98e34871bce81c34aa42173d02b91f03f5e30bfe4b7","/_next/static/media/9c72aa0f40e4eef8-s.18a48cbc.woff2":"2ba5c8ccbd865d43025011c08de46c68cb8699d9c41de5b492178dc0ce17ef43","/_next/static/media/65c558afe41e89d6-s.e2c8389a.woff2":"77a03e318dc9c30340dc5ee32f32bceb4a94e39c48b8794d46f42c68edf64c5b","/_next/static/media/2c55a0e60120577a-s.2a48534a.woff2":"1d65ab85b90d5c50a87fa2d04c0950779e28e8132328e006e92827f64595bc82","/_next/static/media/5476f68d60460930-s.c995e352.woff2":"c09c820e4d253da13bc6410ebe0f686e71d07c403798321afd204228427b2b76","/_next/static/media/2a65768255d6b625-s.p.d19752fb.woff2":"2aaa239e72ce5bd9dcfa28df5add6091ed0d87ad8a8af78a615b802d91d0f96d","/_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2":"2741d128d13c30e1e6b703de198fb9a0ebcd001e0a8e46bad9e32dfd388c357b","/_next/static/chunks/a6dad97d9634a72d.js.map":"761dc6588915b03ca666d6edb5d8e39c577c7454889de99a03f568aaa5744a84","/_next/static/chunks/a6dad97d9634a72d.js":"45b36f93bb08c52e360d14b0e8449c88770aa8cf5d59bff1c76cbe6e198fe7c5","/_next/static/chunks/8d9ac26c7d1ab823.js":"b3ee8a07716aabe91ff5ad2fe16ffe5e315f600bc5231d065ebd090a6f8d1328","/_next/static/media/1bffadaabf893a1e-s.7cd81963.woff2":"2747320765ba692ad124b7f75340a32d6e4bdbce494bf929f0fbc9abc9977e8f","/logo.png":"15dc3750056e221baa4db0f650690c5c9bb38b7782304594c8ed5f4c94adee44","/_next/static/chunks/57c94691714ca655.js":"0641f29310b374593caf442a263138b1e43b147b9e898fc0fd3574e97f6030ce","/_next/static/chunks/a1c407a3cec612a6.js":"5e42bbd97e3b9e14e908edbb1bd0da32c127f7c74e23b1f5623cc369abf2a095"}}
+[debug] [2026-02-23T19:34:03.228Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/962961787753/sites/howibuiltx/versions/78a1eee6d4d07c9a:populateFiles 200
+[debug] [2026-02-23T19:34:03.228Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/962961787753/sites/howibuiltx/versions/78a1eee6d4d07c9a:populateFiles {"uploadRequiredHashes":["be001f27e134691cfef22f9d711c718b14cad3be1c55a1f27755854485ea6916","d8d8790f4e673a23bec506f00699bed8a258ac0e4965bb1ca8598172cfc0ec97","9758ccc897870a175d9a8b938e59f3c6e28efdfc0bc65ad79985617fef03ff6e","dafcada56120d87abc508e5b8392e3d88e7a6adc36845beb06bfd02eb45dc804","5e42bbd97e3b9e14e908edbb1bd0da32c127f7c74e23b1f5623cc369abf2a095","edb326e9c4fe2c52af00562f59980db399a6cb7ca4eb8f534666236b8896376d","b0fbf8c8c79f214d9fbe6edc5ae65a5856245441fe1f554066a5791f5b339e50","95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb","cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533","2ba5c8ccbd865d43025011c08de46c68cb8699d9c41de5b492178dc0ce17ef43","85a49f18c048badcfe02e379fad4c9e9f49474ed05f94500ee59ebd181b25a4d","85c6ecaefe817bc46406fd7fb8efa5935f7f46d1af00d9d6942b971567ba2058","bc170f5ef69c85ce38f3976dece1c16b86cff812a4c7ce683d1113a7bc6ac591","452e9417356ae0f138dead31eec404c2777d810cfb8a1b7934f7a4a619de5992","d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f","b3ee8a07716aabe91ff5ad2fe16ffe5e315f600bc5231d065ebd090a6f8d1328","3224342f171b42ef04c3536dd1cc313b23232cec943ed77cf78e4f9cf2a1c117","45b36f93bb08c52e360d14b0e8449c88770aa8cf5d59bff1c76cbe6e198fe7c5","1d65ab85b90d5c50a87fa2d04c0950779e28e8132328e006e92827f64595bc82","c0726e63ad693bc35864ab69c7ba138ec2b40f71d5a8cd7054959f2ca31eb95c","eadf3650017b2094542d95eeda190a7ef5689624c557c1c1ae4d5a0d53057195","761dc6588915b03ca666d6edb5d8e39c577c7454889de99a03f568aaa5744a84","2747320765ba692ad124b7f75340a32d6e4bdbce494bf929f0fbc9abc9977e8f","9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4","0641f29310b374593caf442a263138b1e43b147b9e898fc0fd3574e97f6030ce","a2f953f98cb95cbd0cae14d449ec71a3242a1fae978cb045091b7b588bfb5a48","c09c820e4d253da13bc6410ebe0f686e71d07c403798321afd204228427b2b76","acecb7469a826bebc2f5765f363f560ffd677cffa4b22729f792a29bafbff9ee","2aaa239e72ce5bd9dcfa28df5add6091ed0d87ad8a8af78a615b802d91d0f96d","b87bbe4933fb1d13e727a3567c4a26926368883b61f707425aa99efdaa2b19fc","77a03e318dc9c30340dc5ee32f32bceb4a94e39c48b8794d46f42c68edf64c5b","aeb303ec4bceab62478ab98e34871bce81c34aa42173d02b91f03f5e30bfe4b7","2741d128d13c30e1e6b703de198fb9a0ebcd001e0a8e46bad9e32dfd388c357b"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files"}
+[debug] [2026-02-23T19:34:03.230Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.230Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.230Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.230Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.230Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.231Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.232Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.233Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:03.234Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/be001f27e134691cfef22f9d711c718b14cad3be1c55a1f27755854485ea6916 [none]
+[debug] [2026-02-23T19:34:03.234Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/be001f27e134691cfef22f9d711c718b14cad3be1c55a1f27755854485ea6916 [stream]
+[debug] [2026-02-23T19:34:03.235Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d8d8790f4e673a23bec506f00699bed8a258ac0e4965bb1ca8598172cfc0ec97 [none]
+[debug] [2026-02-23T19:34:03.236Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d8d8790f4e673a23bec506f00699bed8a258ac0e4965bb1ca8598172cfc0ec97 [stream]
+[debug] [2026-02-23T19:34:03.236Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9758ccc897870a175d9a8b938e59f3c6e28efdfc0bc65ad79985617fef03ff6e [none]
+[debug] [2026-02-23T19:34:03.236Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9758ccc897870a175d9a8b938e59f3c6e28efdfc0bc65ad79985617fef03ff6e [stream]
+[debug] [2026-02-23T19:34:03.237Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/dafcada56120d87abc508e5b8392e3d88e7a6adc36845beb06bfd02eb45dc804 [none]
+[debug] [2026-02-23T19:34:03.237Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/dafcada56120d87abc508e5b8392e3d88e7a6adc36845beb06bfd02eb45dc804 [stream]
+[debug] [2026-02-23T19:34:03.238Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/5e42bbd97e3b9e14e908edbb1bd0da32c127f7c74e23b1f5623cc369abf2a095 [none]
+[debug] [2026-02-23T19:34:03.238Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/5e42bbd97e3b9e14e908edbb1bd0da32c127f7c74e23b1f5623cc369abf2a095 [stream]
+[debug] [2026-02-23T19:34:03.238Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/edb326e9c4fe2c52af00562f59980db399a6cb7ca4eb8f534666236b8896376d [none]
+[debug] [2026-02-23T19:34:03.238Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/edb326e9c4fe2c52af00562f59980db399a6cb7ca4eb8f534666236b8896376d [stream]
+[debug] [2026-02-23T19:34:03.239Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b0fbf8c8c79f214d9fbe6edc5ae65a5856245441fe1f554066a5791f5b339e50 [none]
+[debug] [2026-02-23T19:34:03.239Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b0fbf8c8c79f214d9fbe6edc5ae65a5856245441fe1f554066a5791f5b339e50 [stream]
+[debug] [2026-02-23T19:34:03.239Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb [none]
+[debug] [2026-02-23T19:34:03.239Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb [stream]
+[debug] [2026-02-23T19:34:03.240Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533 [none]
+[debug] [2026-02-23T19:34:03.240Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533 [stream]
+[debug] [2026-02-23T19:34:03.241Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2ba5c8ccbd865d43025011c08de46c68cb8699d9c41de5b492178dc0ce17ef43 [none]
+[debug] [2026-02-23T19:34:03.241Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2ba5c8ccbd865d43025011c08de46c68cb8699d9c41de5b492178dc0ce17ef43 [stream]
+[debug] [2026-02-23T19:34:03.241Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85a49f18c048badcfe02e379fad4c9e9f49474ed05f94500ee59ebd181b25a4d [none]
+[debug] [2026-02-23T19:34:03.241Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85a49f18c048badcfe02e379fad4c9e9f49474ed05f94500ee59ebd181b25a4d [stream]
+[debug] [2026-02-23T19:34:03.242Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85c6ecaefe817bc46406fd7fb8efa5935f7f46d1af00d9d6942b971567ba2058 [none]
+[debug] [2026-02-23T19:34:03.242Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85c6ecaefe817bc46406fd7fb8efa5935f7f46d1af00d9d6942b971567ba2058 [stream]
+[debug] [2026-02-23T19:34:03.242Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/bc170f5ef69c85ce38f3976dece1c16b86cff812a4c7ce683d1113a7bc6ac591 [none]
+[debug] [2026-02-23T19:34:03.242Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/bc170f5ef69c85ce38f3976dece1c16b86cff812a4c7ce683d1113a7bc6ac591 [stream]
+[debug] [2026-02-23T19:34:03.243Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/452e9417356ae0f138dead31eec404c2777d810cfb8a1b7934f7a4a619de5992 [none]
+[debug] [2026-02-23T19:34:03.243Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/452e9417356ae0f138dead31eec404c2777d810cfb8a1b7934f7a4a619de5992 [stream]
+[debug] [2026-02-23T19:34:03.243Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f [none]
+[debug] [2026-02-23T19:34:03.243Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f [stream]
+[debug] [2026-02-23T19:34:03.243Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b3ee8a07716aabe91ff5ad2fe16ffe5e315f600bc5231d065ebd090a6f8d1328 [none]
+[debug] [2026-02-23T19:34:03.243Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b3ee8a07716aabe91ff5ad2fe16ffe5e315f600bc5231d065ebd090a6f8d1328 [stream]
+[debug] [2026-02-23T19:34:03.244Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/3224342f171b42ef04c3536dd1cc313b23232cec943ed77cf78e4f9cf2a1c117 [none]
+[debug] [2026-02-23T19:34:03.244Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/3224342f171b42ef04c3536dd1cc313b23232cec943ed77cf78e4f9cf2a1c117 [stream]
+[debug] [2026-02-23T19:34:03.245Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/45b36f93bb08c52e360d14b0e8449c88770aa8cf5d59bff1c76cbe6e198fe7c5 [none]
+[debug] [2026-02-23T19:34:03.245Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/45b36f93bb08c52e360d14b0e8449c88770aa8cf5d59bff1c76cbe6e198fe7c5 [stream]
+[debug] [2026-02-23T19:34:03.245Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/1d65ab85b90d5c50a87fa2d04c0950779e28e8132328e006e92827f64595bc82 [none]
+[debug] [2026-02-23T19:34:03.245Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/1d65ab85b90d5c50a87fa2d04c0950779e28e8132328e006e92827f64595bc82 [stream]
+[debug] [2026-02-23T19:34:03.245Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c0726e63ad693bc35864ab69c7ba138ec2b40f71d5a8cd7054959f2ca31eb95c [none]
+[debug] [2026-02-23T19:34:03.245Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c0726e63ad693bc35864ab69c7ba138ec2b40f71d5a8cd7054959f2ca31eb95c [stream]
+[debug] [2026-02-23T19:34:03.246Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/eadf3650017b2094542d95eeda190a7ef5689624c557c1c1ae4d5a0d53057195 [none]
+[debug] [2026-02-23T19:34:03.246Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/eadf3650017b2094542d95eeda190a7ef5689624c557c1c1ae4d5a0d53057195 [stream]
+[debug] [2026-02-23T19:34:03.246Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/761dc6588915b03ca666d6edb5d8e39c577c7454889de99a03f568aaa5744a84 [none]
+[debug] [2026-02-23T19:34:03.246Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/761dc6588915b03ca666d6edb5d8e39c577c7454889de99a03f568aaa5744a84 [stream]
+[debug] [2026-02-23T19:34:03.246Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2747320765ba692ad124b7f75340a32d6e4bdbce494bf929f0fbc9abc9977e8f [none]
+[debug] [2026-02-23T19:34:03.246Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2747320765ba692ad124b7f75340a32d6e4bdbce494bf929f0fbc9abc9977e8f [stream]
+[debug] [2026-02-23T19:34:03.247Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4 [none]
+[debug] [2026-02-23T19:34:03.247Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4 [stream]
+[debug] [2026-02-23T19:34:03.247Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/0641f29310b374593caf442a263138b1e43b147b9e898fc0fd3574e97f6030ce [none]
+[debug] [2026-02-23T19:34:03.247Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/0641f29310b374593caf442a263138b1e43b147b9e898fc0fd3574e97f6030ce [stream]
+[debug] [2026-02-23T19:34:03.247Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/a2f953f98cb95cbd0cae14d449ec71a3242a1fae978cb045091b7b588bfb5a48 [none]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/a2f953f98cb95cbd0cae14d449ec71a3242a1fae978cb045091b7b588bfb5a48 [stream]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c09c820e4d253da13bc6410ebe0f686e71d07c403798321afd204228427b2b76 [none]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c09c820e4d253da13bc6410ebe0f686e71d07c403798321afd204228427b2b76 [stream]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/acecb7469a826bebc2f5765f363f560ffd677cffa4b22729f792a29bafbff9ee [none]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/acecb7469a826bebc2f5765f363f560ffd677cffa4b22729f792a29bafbff9ee [stream]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2aaa239e72ce5bd9dcfa28df5add6091ed0d87ad8a8af78a615b802d91d0f96d [none]
+[debug] [2026-02-23T19:34:03.248Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2aaa239e72ce5bd9dcfa28df5add6091ed0d87ad8a8af78a615b802d91d0f96d [stream]
+[debug] [2026-02-23T19:34:03.249Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b87bbe4933fb1d13e727a3567c4a26926368883b61f707425aa99efdaa2b19fc [none]
+[debug] [2026-02-23T19:34:03.249Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b87bbe4933fb1d13e727a3567c4a26926368883b61f707425aa99efdaa2b19fc [stream]
+[debug] [2026-02-23T19:34:03.249Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/77a03e318dc9c30340dc5ee32f32bceb4a94e39c48b8794d46f42c68edf64c5b [none]
+[debug] [2026-02-23T19:34:03.249Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/77a03e318dc9c30340dc5ee32f32bceb4a94e39c48b8794d46f42c68edf64c5b [stream]
+[debug] [2026-02-23T19:34:03.249Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/aeb303ec4bceab62478ab98e34871bce81c34aa42173d02b91f03f5e30bfe4b7 [none]
+[debug] [2026-02-23T19:34:03.249Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/aeb303ec4bceab62478ab98e34871bce81c34aa42173d02b91f03f5e30bfe4b7 [stream]
+[debug] [2026-02-23T19:34:03.250Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2741d128d13c30e1e6b703de198fb9a0ebcd001e0a8e46bad9e32dfd388c357b [none]
+[debug] [2026-02-23T19:34:03.250Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2741d128d13c30e1e6b703de198fb9a0ebcd001e0a8e46bad9e32dfd388c357b [stream]
+[debug] [2026-02-23T19:34:03.250Z] [hosting][populate queue][FINAL] {"max":1299,"min":1299,"avg":1299,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1315}
+[debug] [2026-02-23T19:34:03.250Z] [hosting] uploads queued: 33
+[info] i  hosting: uploading new files [0/33] (0%) 
+[debug] [2026-02-23T19:34:04.440Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f 200
+[debug] [2026-02-23T19:34:04.440Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f [stream]
+[debug] [2026-02-23T19:34:04.442Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/452e9417356ae0f138dead31eec404c2777d810cfb8a1b7934f7a4a619de5992 200
+[debug] [2026-02-23T19:34:04.442Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/452e9417356ae0f138dead31eec404c2777d810cfb8a1b7934f7a4a619de5992 [stream]
+[debug] [2026-02-23T19:34:04.442Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d8d8790f4e673a23bec506f00699bed8a258ac0e4965bb1ca8598172cfc0ec97 200
+[debug] [2026-02-23T19:34:04.442Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/d8d8790f4e673a23bec506f00699bed8a258ac0e4965bb1ca8598172cfc0ec97 [stream]
+[debug] [2026-02-23T19:34:04.443Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b0fbf8c8c79f214d9fbe6edc5ae65a5856245441fe1f554066a5791f5b339e50 200
+[debug] [2026-02-23T19:34:04.443Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b0fbf8c8c79f214d9fbe6edc5ae65a5856245441fe1f554066a5791f5b339e50 [stream]
+[debug] [2026-02-23T19:34:04.443Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c09c820e4d253da13bc6410ebe0f686e71d07c403798321afd204228427b2b76 200
+[debug] [2026-02-23T19:34:04.443Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c09c820e4d253da13bc6410ebe0f686e71d07c403798321afd204228427b2b76 [stream]
+[debug] [2026-02-23T19:34:04.455Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/45b36f93bb08c52e360d14b0e8449c88770aa8cf5d59bff1c76cbe6e198fe7c5 200
+[debug] [2026-02-23T19:34:04.456Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/45b36f93bb08c52e360d14b0e8449c88770aa8cf5d59bff1c76cbe6e198fe7c5 [stream]
+[debug] [2026-02-23T19:34:04.498Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2741d128d13c30e1e6b703de198fb9a0ebcd001e0a8e46bad9e32dfd388c357b 200
+[debug] [2026-02-23T19:34:04.498Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2741d128d13c30e1e6b703de198fb9a0ebcd001e0a8e46bad9e32dfd388c357b [stream]
+[debug] [2026-02-23T19:34:04.506Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2ba5c8ccbd865d43025011c08de46c68cb8699d9c41de5b492178dc0ce17ef43 200
+[debug] [2026-02-23T19:34:04.506Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2ba5c8ccbd865d43025011c08de46c68cb8699d9c41de5b492178dc0ce17ef43 [stream]
+[debug] [2026-02-23T19:34:04.516Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb 200
+[debug] [2026-02-23T19:34:04.517Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/95de7e616394c2ef46c6a2f6a61f2184ac35f10d2934234aa8cf7b597bb24cfb [stream]
+[debug] [2026-02-23T19:34:04.520Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9758ccc897870a175d9a8b938e59f3c6e28efdfc0bc65ad79985617fef03ff6e 200
+[debug] [2026-02-23T19:34:04.520Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9758ccc897870a175d9a8b938e59f3c6e28efdfc0bc65ad79985617fef03ff6e [stream]
+[debug] [2026-02-23T19:34:04.533Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85a49f18c048badcfe02e379fad4c9e9f49474ed05f94500ee59ebd181b25a4d 200
+[debug] [2026-02-23T19:34:04.533Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85a49f18c048badcfe02e379fad4c9e9f49474ed05f94500ee59ebd181b25a4d [stream]
+[debug] [2026-02-23T19:34:04.540Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/eadf3650017b2094542d95eeda190a7ef5689624c557c1c1ae4d5a0d53057195 200
+[debug] [2026-02-23T19:34:04.540Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/eadf3650017b2094542d95eeda190a7ef5689624c557c1c1ae4d5a0d53057195 [stream]
+[debug] [2026-02-23T19:34:04.550Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2aaa239e72ce5bd9dcfa28df5add6091ed0d87ad8a8af78a615b802d91d0f96d 200
+[debug] [2026-02-23T19:34:04.550Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2aaa239e72ce5bd9dcfa28df5add6091ed0d87ad8a8af78a615b802d91d0f96d [stream]
+[debug] [2026-02-23T19:34:04.554Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533 200
+[debug] [2026-02-23T19:34:04.554Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/cb96fb1ddefd08f4436f71d74b1b36a163bee10f15238258ebd33af39264d533 [stream]
+[debug] [2026-02-23T19:34:04.559Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/1d65ab85b90d5c50a87fa2d04c0950779e28e8132328e006e92827f64595bc82 200
+[debug] [2026-02-23T19:34:04.559Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/1d65ab85b90d5c50a87fa2d04c0950779e28e8132328e006e92827f64595bc82 [stream]
+[debug] [2026-02-23T19:34:04.585Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85c6ecaefe817bc46406fd7fb8efa5935f7f46d1af00d9d6942b971567ba2058 200
+[debug] [2026-02-23T19:34:04.586Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/85c6ecaefe817bc46406fd7fb8efa5935f7f46d1af00d9d6942b971567ba2058 [stream]
+[debug] [2026-02-23T19:34:04.593Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2747320765ba692ad124b7f75340a32d6e4bdbce494bf929f0fbc9abc9977e8f 200
+[debug] [2026-02-23T19:34:04.593Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/2747320765ba692ad124b7f75340a32d6e4bdbce494bf929f0fbc9abc9977e8f [stream]
+[debug] [2026-02-23T19:34:04.606Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/77a03e318dc9c30340dc5ee32f32bceb4a94e39c48b8794d46f42c68edf64c5b 200
+[debug] [2026-02-23T19:34:04.606Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/77a03e318dc9c30340dc5ee32f32bceb4a94e39c48b8794d46f42c68edf64c5b [stream]
+[debug] [2026-02-23T19:34:04.614Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/aeb303ec4bceab62478ab98e34871bce81c34aa42173d02b91f03f5e30bfe4b7 200
+[debug] [2026-02-23T19:34:04.614Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/aeb303ec4bceab62478ab98e34871bce81c34aa42173d02b91f03f5e30bfe4b7 [stream]
+[debug] [2026-02-23T19:34:04.629Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4 200
+[debug] [2026-02-23T19:34:04.629Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/9f2405cee9f93ab46dea804a37333e342063725115b07924e08e7a345df920e4 [stream]
+[debug] [2026-02-23T19:34:04.684Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/bc170f5ef69c85ce38f3976dece1c16b86cff812a4c7ce683d1113a7bc6ac591 200
+[debug] [2026-02-23T19:34:04.685Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/bc170f5ef69c85ce38f3976dece1c16b86cff812a4c7ce683d1113a7bc6ac591 [stream]
+[debug] [2026-02-23T19:34:04.764Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/5e42bbd97e3b9e14e908edbb1bd0da32c127f7c74e23b1f5623cc369abf2a095 200
+[debug] [2026-02-23T19:34:04.764Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/5e42bbd97e3b9e14e908edbb1bd0da32c127f7c74e23b1f5623cc369abf2a095 [stream]
+[debug] [2026-02-23T19:34:04.782Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/a2f953f98cb95cbd0cae14d449ec71a3242a1fae978cb045091b7b588bfb5a48 200
+[debug] [2026-02-23T19:34:04.782Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/a2f953f98cb95cbd0cae14d449ec71a3242a1fae978cb045091b7b588bfb5a48 [stream]
+[debug] [2026-02-23T19:34:04.810Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/be001f27e134691cfef22f9d711c718b14cad3be1c55a1f27755854485ea6916 200
+[debug] [2026-02-23T19:34:04.810Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/be001f27e134691cfef22f9d711c718b14cad3be1c55a1f27755854485ea6916 [stream]
+[debug] [2026-02-23T19:34:04.843Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c0726e63ad693bc35864ab69c7ba138ec2b40f71d5a8cd7054959f2ca31eb95c 200
+[debug] [2026-02-23T19:34:04.844Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/c0726e63ad693bc35864ab69c7ba138ec2b40f71d5a8cd7054959f2ca31eb95c [stream]
+[debug] [2026-02-23T19:34:04.953Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/761dc6588915b03ca666d6edb5d8e39c577c7454889de99a03f568aaa5744a84 200
+[debug] [2026-02-23T19:34:04.953Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/761dc6588915b03ca666d6edb5d8e39c577c7454889de99a03f568aaa5744a84 [stream]
+[debug] [2026-02-23T19:34:04.980Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/dafcada56120d87abc508e5b8392e3d88e7a6adc36845beb06bfd02eb45dc804 200
+[debug] [2026-02-23T19:34:04.980Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/dafcada56120d87abc508e5b8392e3d88e7a6adc36845beb06bfd02eb45dc804 [stream]
+[debug] [2026-02-23T19:34:04.981Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b87bbe4933fb1d13e727a3567c4a26926368883b61f707425aa99efdaa2b19fc 200
+[debug] [2026-02-23T19:34:04.981Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b87bbe4933fb1d13e727a3567c4a26926368883b61f707425aa99efdaa2b19fc [stream]
+[debug] [2026-02-23T19:34:05.054Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/acecb7469a826bebc2f5765f363f560ffd677cffa4b22729f792a29bafbff9ee 200
+[debug] [2026-02-23T19:34:05.054Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/acecb7469a826bebc2f5765f363f560ffd677cffa4b22729f792a29bafbff9ee [stream]
+[debug] [2026-02-23T19:34:05.155Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/edb326e9c4fe2c52af00562f59980db399a6cb7ca4eb8f534666236b8896376d 200
+[debug] [2026-02-23T19:34:05.155Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/edb326e9c4fe2c52af00562f59980db399a6cb7ca4eb8f534666236b8896376d [stream]
+[debug] [2026-02-23T19:34:05.303Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/3224342f171b42ef04c3536dd1cc313b23232cec943ed77cf78e4f9cf2a1c117 200
+[debug] [2026-02-23T19:34:05.303Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/3224342f171b42ef04c3536dd1cc313b23232cec943ed77cf78e4f9cf2a1c117 [stream]
+[debug] [2026-02-23T19:34:05.487Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b3ee8a07716aabe91ff5ad2fe16ffe5e315f600bc5231d065ebd090a6f8d1328 200
+[debug] [2026-02-23T19:34:05.487Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/b3ee8a07716aabe91ff5ad2fe16ffe5e315f600bc5231d065ebd090a6f8d1328 [stream]
+[info] i  hosting: uploading new files [32/33] (96%) 
+[debug] [2026-02-23T19:34:06.694Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/0641f29310b374593caf442a263138b1e43b147b9e898fc0fd3574e97f6030ce 200
+[debug] [2026-02-23T19:34:06.694Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/howibuiltx/versions/78a1eee6d4d07c9a/files/0641f29310b374593caf442a263138b1e43b147b9e898fc0fd3574e97f6030ce [stream]
+[debug] [2026-02-23T19:34:06.694Z] [hosting][upload queue][FINAL] {"max":3461,"min":1208,"avg":1524.030303030303,"active":0,"complete":33,"success":33,"errored":0,"retried":0,"total":33,"elapsed":3466}
+[info] i  hosting: upload complete 
+[info] ✔  hosting[howibuiltx]: file upload complete 
+[debug] [2026-02-23T19:34:06.695Z] [hosting] deploy completed after 4806ms
+[info] i  functions: creating Node.js 24 (2nd Gen) function firebase-frameworks-howibuiltx:ssrhowibuiltx(us-central1)... 
+[debug] [2026-02-23T19:34:06.698Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:06.698Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:06.698Z] >>> [apiv2][query] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions functionId=ssrhowibuiltx
+[debug] [2026-02-23T19:34:06.698Z] >>> [apiv2][body] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions {"name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-uploads-962961787753.us-central1.cloudfunctions.appspot.com","object":"86b05b9b-9fcc-4f11-8e54-0faf67e14882.zip"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""}},"serviceConfig":{"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":null,"timeoutSeconds":null,"serviceAccountEmail":null,"availableMemory":"256Mi","minInstanceCount":null,"maxInstanceCount":null,"maxInstanceRequestConcurrency":80,"availableCpu":"1","vpcConnector":null,"vpcConnectorEgressSettings":null},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"}}
+[debug] [2026-02-23T19:34:09.222Z] <<< [apiv2][status] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions 200
+[debug] [2026-02-23T19:34:09.222Z] <<< [apiv2][body] POST https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/functions {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2"},"done":false}
+[debug] [2026-02-23T19:34:09.223Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:09.223Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:09.224Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:10.506Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:10.506Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","state":"NOT_STARTED"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION"},"done":false}
+[debug] [2026-02-23T19:34:11.007Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:11.007Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:11.007Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:11.007Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:12.333Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:12.333Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","state":"NOT_STARTED"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION"},"done":false}
+[debug] [2026-02-23T19:34:13.334Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:13.334Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:13.334Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:13.335Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:14.683Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:14.683Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","state":"NOT_STARTED"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION"},"done":false}
+[debug] [2026-02-23T19:34:16.684Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:16.685Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:16.685Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:16.685Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:17.960Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:17.960Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","state":"NOT_STARTED"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION"},"done":false}
+[debug] [2026-02-23T19:34:21.961Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:21.961Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:21.961Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:21.961Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:23.284Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:23.285Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","message":"Build in progress","state":"IN_PROGRESS","resource":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135","resourceUri":"https://console.cloud.google.com/cloud-build/builds;region=us-central1/c84cb99d-dc0c-417f-a83a-90ab630a0135?project=962961787753"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION","buildName":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135"},"done":false}
+[debug] [2026-02-23T19:34:31.288Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:31.289Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:31.289Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:31.289Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:32.811Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:32.811Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","message":"Build in progress","state":"IN_PROGRESS","resource":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135","resourceUri":"https://console.cloud.google.com/cloud-build/builds;region=us-central1/c84cb99d-dc0c-417f-a83a-90ab630a0135?project=962961787753"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION","buildName":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135"},"done":false}
+[debug] [2026-02-23T19:34:42.817Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:42.817Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:42.817Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:42.817Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:44.379Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:44.380Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","message":"Build in progress","state":"IN_PROGRESS","resource":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135","resourceUri":"https://console.cloud.google.com/cloud-build/builds;region=us-central1/c84cb99d-dc0c-417f-a83a-90ab630a0135?project=962961787753"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION","buildName":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135"},"done":false}
+[debug] [2026-02-23T19:34:54.384Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:34:54.384Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:54.384Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:34:54.384Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:34:55.850Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:34:55.851Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","message":"Build in progress","state":"IN_PROGRESS","resource":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135","resourceUri":"https://console.cloud.google.com/cloud-build/builds;region=us-central1/c84cb99d-dc0c-417f-a83a-90ab630a0135?project=962961787753"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION","buildName":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135"},"done":false}
+[debug] [2026-02-23T19:35:05.853Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:35:05.853Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:35:05.853Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:35:05.853Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
+[debug] [2026-02-23T19:35:07.325Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 200
+[debug] [2026-02-23T19:35:07.325Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 {"name":"projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2026-02-23T19:34:09.085357140Z","target":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","verb":"create","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/howibuiltx/locations/us-central1/functions/ssrhowibuiltx","buildConfig":{"runtime":"nodejs24","entryPoint":"ssrhowibuiltx","source":{"storageSource":{"bucket":"gcf-v2-sources-962961787753-us-central1","object":"ssrhowibuiltx/function-source.zip","generation":"1771875248717631"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"serviceAccount":"projects/howibuiltx/serviceAccounts/962961787753-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"howibuiltx.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"howibuiltx\",\"appId\":\"1:962961787753:web:7980cc0ba536472b704bf8\",\"storageBucket\":\"howibuiltx.firebasestorage.app\",\"apiKey\":\"AIzaSyCxSw0dD2a5NxpXVjD1QWXu9EwweCAGm_A\",\"authDomain\":\"howibuiltx.firebaseapp.com\",\"messagingSenderId\":\"962961787753\",\"measurementId\":\"G-PTBEHJ3Z69\",\"projectNumber\":\"962961787753\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"howibuiltx\",\"storageBucket\":\"howibuiltx.firebasestorage.app\"}","GCLOUD_PROJECT":"howibuiltx","EVENTARC_CLOUD_EVENT_SOURCE":"projects/howibuiltx/locations/us-central1/services/ssrhowibuiltx","FUNCTION_TARGET":"ssrhowibuiltx","LOG_EXECUTION_ID":"true"},"ingressSettings":"ALLOW_ALL","serviceAccountEmail":"962961787753-compute@developer.gserviceaccount.com","availableMemory":"256Mi","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"labels":{"deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-howibuiltx","firebase-functions-hash":"746fdfd4abfc0097637132566b782cb8fd7683b3"},"environment":"GEN_2"},"stages":[{"name":"BUILD","message":"Build in progress","state":"IN_PROGRESS","resource":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135","resourceUri":"https://console.cloud.google.com/cloud-build/builds;region=us-central1/c84cb99d-dc0c-417f-a83a-90ab630a0135?project=962961787753"},{"name":"SERVICE","state":"NOT_STARTED"}],"operationType":"CREATE_FUNCTION","buildName":"projects/962961787753/locations/us-central1/builds/c84cb99d-dc0c-417f-a83a-90ab630a0135"},"done":false}
+[debug] [2026-02-23T19:35:17.329Z] [create-firebase-frameworks-howibuiltx-us-central1-ssrhowibuiltx] Retrying task index 0
+[debug] [2026-02-23T19:35:17.329Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:35:17.329Z] Checked if tokens are valid: true, expires at: 1771877415196
+[debug] [2026-02-23T19:35:17.329Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/howibuiltx/locations/us-central1/operations/operation-1771875247973-64b82dabde587-ecdf485c-01977228 [none]
