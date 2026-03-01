@@ -12,6 +12,17 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
     const { user, signInWithGoogle, signOut, isAdmin } = useAuth();
     const [sessions, setSessions] = useState<any[]>([]);
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const [currentTime, setCurrentTime] = useState("");
+
+    useEffect(() => {
+        const updateTime = () => {
+            const now = new Date();
+            setCurrentTime(now.toLocaleTimeString("en-US", { hour12: false }));
+        };
+        updateTime();
+        const interval = setInterval(updateTime, 1000);
+        return () => clearInterval(interval);
+    }, []);
 
     useEffect(() => {
         const fetchSessions = async () => {
@@ -38,132 +49,118 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
         fetchSessions();
     }, []);
 
+    // Hide this layout on admin pages
     if (pathname.startsWith("/admin")) {
         return <>{children}</>;
     }
 
     return (
-        <div className="flex-1 flex flex-col h-full w-full overflow-hidden relative z-10 p-3 md:p-5 gap-3">
+        <div className="flex-1 flex flex-col h-full w-full overflow-hidden relative z-10 p-2 md:p-3 gap-2">
 
-            {/* ═══ HEADER — Vintage Radio Dial Bar ═══ */}
-            <header className="vintage-panel h-14 sm:h-16 flex items-center justify-between px-4 sm:px-6 shrink-0">
-                <div className="flex items-center gap-4">
-                    {/* Frequency dial dots */}
-                    <div className="hidden sm:flex items-center gap-2 mr-2">
-                        <div className="dial" />
-                        <div className="dial" />
+            {/* ══════ TERMINAL HEADER BAR ══════ */}
+            <header className="terminal-border rounded h-12 sm:h-14 flex items-center justify-between px-3 sm:px-5 shrink-0">
+                <div className="flex items-center gap-3">
+                    {/* Terminal dots */}
+                    <div className="hidden sm:flex items-center gap-1.5 mr-3">
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ff3333] opacity-80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ff6b00] opacity-80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ffcc00] opacity-80" />
                     </div>
 
-                    <Link href="/" className="flex items-center gap-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {/* <img
-                            src="/logo.png"
-                            alt="HBX Logo"
-                            className="w-8 h-8 sm:w-10 sm:h-10 object-contain opacity-85 drop-shadow-[0_0_12px_rgba(255,107,0,0.5)]"
-                        /> */}
-                        <div>
-                            <span className="font-preandory text-xl sm:text-2xl tracking-[0.1em] text-[#ff6b00] glow-orange leading-none">
-                                HOW I BUILT X
-                            </span>
-                            <span className="hidden sm:block text-[9px] tracking-[0.3em] text-[#ff3333]/60 mt-0.5 uppercase">
-                                Speaker Series
-                            </span>
-                        </div>
+                    <Link href="/" className="font-bold text-sm sm:text-base tracking-[0.2em] text-[#ff3333] glow-red flex items-center gap-2">
+                        <span className="text-[#ff6b00]">┌──[</span>
+                        <span>HBX TERMINAL</span>
+                        <span className="text-[#ff6b00]">]──┐</span>
                     </Link>
                 </div>
 
-                <div className="flex items-center gap-3 sm:gap-5 text-xs">
-                    {/* VU Meter */}
-                    <div className="hidden md:flex items-center gap-2">
-                        <span className="text-[9px] text-[#ff3333]/60 tracking-wider">SIGNAL</span>
-                        <div className="w-20 h-2 bg-[#1a1208] rounded-full overflow-hidden border border-[#ff3333]/20">
-                            <div className="h-full rounded-full vu-bar" style={{
-                                background: 'linear-gradient(90deg, #6dbe6d, #ffcc00, #ff6b00, #ff3333)'
-                            }} />
-                        </div>
+                <div className="flex items-center gap-2 sm:gap-4 text-[10px] sm:text-xs">
+                    {/* Clock */}
+                    <span className="hidden sm:inline text-[#ff3333]/60 font-mono tracking-wider">{currentTime}</span>
+
+                    {/* Connection indicator */}
+                    <div className="hidden sm:flex items-center gap-1.5">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#ff6b00] pulse-dot" />
+                        <span className="text-[#ff6b00]/60 tracking-wider">ONLINE</span>
                     </div>
 
                     {isAdmin && (
-                        <Link href="/admin" className="text-[#ff3333] hover:text-[#ff6b00] transition-colors border border-[#ff3333]/30 px-2.5 py-1 rounded-md text-[10px] tracking-wider hover:bg-[#ff3333]/10">
-                            ADMIN
+                        <Link href="/admin" className="text-[#ff3333] hover:text-[#ff6b00] transition-colors border border-[#ff3333]/40 px-2 py-1 rounded text-[10px] sm:text-xs tracking-wider">
+                            [ADMIN]
                         </Link>
                     )}
 
                     {user ? (
-                        <div className="flex items-center gap-3">
-                            <span className="text-[#8c6e4a] hidden md:inline text-[11px]">
-                                {user.displayName?.split(' ')[0]}
+                        <div className="flex items-center gap-2 sm:gap-3">
+                            <span className="text-gray-500 hidden md:inline">
+                                usr:<span className="text-[#ffcc00]">{user.displayName?.split(' ')[0]?.toLowerCase()}</span>
                             </span>
                             <button
                                 onClick={signOut}
-                                className="text-[#b89870] border border-[#b89870]/25 px-2.5 py-1 rounded-md hover:text-[#f5ead6] hover:border-[#b89870]/40 transition-all text-[10px] tracking-wider"
+                                className="text-gray-500 border border-gray-700 px-2 py-1 rounded hover:text-[#ff3333] hover:border-[#ff3333]/40 transition-all tracking-wider"
                             >
-                                SIGN OUT
+                                [EXIT]
                             </button>
                         </div>
                     ) : (
                         <button
                             onClick={signInWithGoogle}
-                            className="text-[#d4943a] bg-[#d4943a]/10 border border-[#d4943a]/30 px-3 py-1.5 rounded-md hover:bg-[#d4943a]/20 transition-all text-[10px] tracking-[0.15em] font-medium"
+                            className="text-[#ffcc00] border border-[#ffcc00]/40 px-2 sm:px-3 py-1 rounded hover:bg-[#ffcc00]/10 transition-all tracking-wider"
                         >
-                            SIGN IN
+                            [LOGIN]
                         </button>
                     )}
                 </div>
             </header>
 
-            {/* ═══ MAIN CONTENT AREA ═══ */}
-            <div className="flex-1 flex flex-col md:flex-row gap-3 overflow-hidden">
+            {/* ══════ MAIN AREA ══════ */}
+            <div className="flex-1 flex flex-col md:flex-row gap-2 overflow-hidden">
 
-                {/* ── SIDEBAR: Episodes ── */}
-                <aside className={`w-full md:w-64 lg:w-72 shrink-0 vintage-panel flex flex-col overflow-hidden transition-all md:max-h-none ${isSidebarOpen ? 'max-h-[50vh]' : 'h-auto'}`}>
+                {/* ── LEFT SIDEBAR: SESSION LIST ── */}
+                <aside className={`w-full md:w-60 lg:w-72 shrink-0 terminal-panel rounded flex flex-col overflow-hidden transition-all md:max-h-none ${isSidebarOpen ? 'max-h-[50vh]' : 'h-auto'}`}>
                     {/* Sidebar header */}
                     <div
                         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                        className="px-4 py-3 flex justify-between items-center border-b border-[#d4943a]/10 cursor-pointer md:cursor-default"
+                        className="bg-[#0a0505]/80 px-3 py-2.5 flex justify-between items-center border-b border-[#ff6b00]/15 text-[10px] text-[#ff6b00] cursor-pointer md:cursor-default tracking-[0.15em]"
                     >
-                        <div className="flex items-center gap-2.5">
-                            <div className="w-2 h-2 rounded-full bg-[#ff3333] soft-pulse" />
-                            <span className="text-[11px] text-[#ff6b00] tracking-[0.2em] font-medium uppercase">
-                                Episodes
-                            </span>
+                        <div className="flex items-center gap-2">
+                            <span className="text-[#ff3333]">$</span>
+                            <span>ls ./sessions</span>
+                            <span className="w-1.5 h-3 bg-[#ff6b00] cursor-blink ml-1" />
                         </div>
-                        <div className="md:hidden text-[#b89870] text-sm font-bold">
-                            {isSidebarOpen ? "−" : "+"}
+                        <div className="md:hidden text-[#ff6b00] font-bold">
+                            {isSidebarOpen ? "[-]" : "[+]"}
                         </div>
                     </div>
 
                     {/* Session list */}
-                    <div className={`overflow-y-auto px-3 py-2 flex-col gap-1 ${isSidebarOpen ? 'flex flex-1' : 'hidden md:flex md:flex-1'}`}>
+                    <div className={`overflow-y-auto px-3 py-2 flex-col gap-1.5 text-xs ${isSidebarOpen ? 'flex flex-1' : 'hidden md:flex md:flex-1'}`}>
                         {sessions.length === 0 && (
-                            <div className="text-[#8c6e4a] py-6 text-center text-xs italic opacity-60">
-                                No episodes yet...
+                            <div className="text-gray-600 py-4 text-center italic">
+                                No sessions found...
                             </div>
                         )}
-                        {sessions.map((s, index) => {
+                        {sessions.map(s => {
                             const isActive = pathname === `/session/${s.id}`;
                             return (
                                 <Link
                                     key={s.id}
                                     href={`/session/${s.id}`}
                                     onClick={() => setIsSidebarOpen(false)}
-                                    className={`session-card hover-lift block px-3 py-3 rounded-md ${isActive ? 'active border-[#ff6b00]/30' : ''}`}
+                                    className={`session-card block px-3 py-2.5 rounded transition-all ml-3 ${isActive
+                                        ? 'active border border-[#ff3333]/40 bg-[#ff3333]/10 text-[#ff3333]'
+                                        : 'border border-transparent hover:border-gray-800 text-gray-500 hover:text-gray-300'
+                                        }`}
                                 >
-                                    <div className="flex items-start gap-3">
-                                        {/* Episode number */}
-                                        <span className="text-[10px] text-[#8c6e4a] font-mono mt-0.5 shrink-0 w-5">
-                                            {String(sessions.length - index).padStart(2, '0')}
+                                    <div className="flex justify-between items-center mb-0.5">
+                                        <span className={`font-semibold tracking-wider text-[11px] ${isActive ? 'glow-red' : ''}`}>
+                                            {s.title}
                                         </span>
-                                        <div className="flex-1 min-w-0">
-                                            <div className={`text-[12px] font-semibold tracking-wider truncate ${isActive ? 'text-[#ff6b00] glow-orange' : 'text-[#e8dcc8]'}`}>
-                                                {s.title}
-                                            </div>
-                                            <div className="flex items-center gap-2 mt-1 text-[10px] text-[#8c6e4a]">
-                                                <span>{s.speakerName}</span>
-                                                <span className="opacity-40">·</span>
-                                                <span className="opacity-60">{s.date}</span>
-                                            </div>
-                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-2 text-[10px] opacity-50">
+                                        <span>{s.date}</span>
+                                        <span>·</span>
+                                        <span>{s.speakerName}</span>
                                     </div>
                                 </Link>
                             );
@@ -171,40 +168,24 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                     </div>
 
                     {/* Sidebar footer */}
-                    <div className="warm-divider" />
-                    <div className="px-4 py-2 text-[9px] text-[#8c6e4a]/60 tracking-wider flex items-center justify-between">
-                        <span>{sessions.length} episode{sessions.length !== 1 ? 's' : ''}</span>
-                        <div className="flex items-center gap-1">
-                            <div className="dial" style={{ width: '8px', height: '8px' }} />
-                            <div className="dial" style={{ width: '8px', height: '8px' }} />
-                        </div>
+                    <div className="px-3 py-2 border-t border-[#ff6b00]/10 text-[10px] text-gray-600 tracking-wider">
+                        {sessions.length} session{sessions.length !== 1 ? 's' : ''} loaded
                     </div>
                 </aside>
 
                 {/* ── MAIN CONTENT ── */}
-                <main className="flex-1 vintage-panel overflow-hidden relative flex flex-col">
-                    {/* Content bar */}
-                    <div className="px-4 py-3 border-b border-[#d4943a]/10 flex items-center justify-between shrink-0">
-                        <div className="flex items-center gap-2">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#ff3333]" />
-                            <span className="text-[10px] text-[#ff6b00]/70 tracking-[0.2em]">
-                                {pathname === '/' ? 'WELCOME' : 'NOW PLAYING'}
+                <main className="flex-1 terminal-border rounded overflow-hidden relative flex flex-col">
+                    {/* Content header bar */}
+                    <div className="bg-[#0a0505]/80 px-3 py-2.5 border-b border-[#ff3333]/15 flex items-center justify-between text-[10px] tracking-[0.15em] shrink-0">
+                        <div className="flex items-center gap-2 text-[#ff3333]">
+                            <span className="text-[#ff6b00]">$</span>
+                            <span>
+                                {pathname === '/' ? 'cat welcome.txt' : `cat session/${pathname.split('/').pop()?.slice(0, 8)}...`}
                             </span>
+                            <span className="w-1.5 h-3 bg-[#ff3333] cursor-blink ml-1" />
                         </div>
-                        {/* Mini EQ bars */}
-                        <div className="hidden sm:flex items-end gap-[2px] h-3">
-                            {[40, 70, 50, 85, 60, 45, 75].map((h, i) => (
-                                <div
-                                    key={i}
-                                    className="w-[2px] rounded-t-sm"
-                                    style={{
-                                        height: `${h}%`,
-                                        background: `rgba(255, 107, 0, ${0.15 + (h / 100) * 0.3})`,
-                                        animation: `vu-bounce ${2 + i * 0.3}s ease-in-out infinite`,
-                                        animationDelay: `${i * 0.15}s`,
-                                    }}
-                                />
-                            ))}
+                        <div className="text-gray-600 hidden sm:block">
+                            ──[ stdout ]──
                         </div>
                     </div>
 
@@ -215,18 +196,19 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                 </main>
             </div>
 
-            {/* ═══ FOOTER BAR ═══ */}
-            <div className="h-6 vintage-panel flex items-center justify-between px-4 text-[9px] text-[#8c6e4a]/50 tracking-wider shrink-0">
+            {/* ══════ BOTTOM STATUS BAR ══════ */}
+            <div className="h-6 terminal-border rounded flex items-center justify-between px-3 text-[9px] sm:text-[10px] text-gray-600 tracking-wider shrink-0">
                 <div className="flex items-center gap-3">
-                    <span className="text-[#ff3333]/40 font-preandory text-[10px]">HBX</span>
-                    <span className="hidden sm:inline opacity-40">│</span>
-                    <span className="hidden sm:inline">IIIT Kottayam Speaker Series</span>
+                    <span className="text-[#ff3333]/40">HBX</span>
+                    <span className="hidden sm:inline">│</span>
+                    <span className="hidden sm:inline">How I Built X — Speaker Series</span>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="hidden sm:inline">ANALOG BROADCAST</span>
-                    <span className="opacity-40">│</span>
-                    <span className="text-[#ff6b00]/40">◉</span>
-                    <span>{user ? user.displayName?.split(' ')[0] : 'Guest'}</span>
+                    <span className="hidden sm:inline">MEM: 64K</span>
+                    <span className="hidden sm:inline">│</span>
+                    <span>{user ? `AUTH:${user.displayName?.split(' ')[0]?.toLowerCase()}` : 'AUTH:GUEST'}</span>
+                    <span>│</span>
+                    <span className="text-[#ff6b00]/50">■</span>
                 </div>
             </div>
         </div>

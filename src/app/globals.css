@@ -13,34 +13,31 @@
 }
 
 :root {
-  --background: #0d0a07;
-  --foreground: #e8dcc8;
-  --warm-cream: #f5ead6;
-  --warm-amber: #d4943a;
-  --warm-orange: #ff6b00;
-  --warm-red: #ff3333;
-  --warm-brown: #5c3a1e;
-  --warm-tan: #b89870;
-  --warm-gold: #c9a84c;
-  --warm-sepia: #8c6e4a;
+  --background: #0a0505;
+  --foreground: #ededed;
   --neon-red: #ff3333;
   --neon-orange: #ff6b00;
-  --dim-surface: rgba(20, 15, 8, 0.85);
-  --border-warm: rgba(255, 107, 0, 0.15);
+  --neon-yellow: #ffcc00;
+  --neon-amber: #ffb000;
+  --neon-cyan: #00d4ff;
+  --dim-red: #331111;
+  --panel-bg: rgba(10, 5, 5, 0.85);
+  --border-color: rgba(255, 51, 51, 0.25);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-neon-orange: var(--warm-orange);
-  --color-neon-red: var(--warm-red);
-  --color-neon-yellow: var(--warm-gold);
+  --color-neon-orange: var(--neon-orange);
+  --color-neon-red: var(--neon-red);
+  --color-neon-yellow: var(--neon-yellow);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   overflow: hidden;
+  font-family: 'IBM Plex Mono', monospace;
 }
 
 /* === SCROLLBAR === */
@@ -49,35 +46,37 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(20, 15, 8, 0.5);
+  background: rgba(20, 5, 5, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(180, 140, 80, 0.3);
+  background: rgba(255, 51, 51, 0.3);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(180, 140, 80, 0.5);
+  background: rgba(255, 51, 51, 0.6);
 }
 
 /* === GLOW EFFECTS === */
-.glow-amber {
-  text-shadow:
-    0 0 8px rgba(212, 148, 58, 0.4),
-    0 0 20px rgba(212, 148, 58, 0.15);
-}
-
 .glow-red {
   text-shadow:
-    0 0 6px rgba(255, 51, 51, 0.5),
-    0 0 16px rgba(255, 51, 51, 0.2);
+    0 0 4px rgba(255, 51, 51, 0.6),
+    0 0 12px rgba(255, 51, 51, 0.3),
+    0 0 24px rgba(255, 51, 51, 0.15);
+}
+
+.glow-amber {
+  text-shadow:
+    0 0 4px rgba(255, 204, 0, 0.6),
+    0 0 12px rgba(255, 204, 0, 0.3),
+    0 0 24px rgba(255, 204, 0, 0.15);
 }
 
 .glow-orange {
   text-shadow:
-    0 0 6px rgba(255, 107, 0, 0.5),
-    0 0 16px rgba(255, 107, 0, 0.2);
+    0 0 4px rgba(255, 107, 0, 0.6),
+    0 0 12px rgba(255, 107, 0, 0.3);
 }
 
 .neon-text {
@@ -88,157 +87,154 @@ body {
   text-shadow: 0 0 2px rgba(255, 51, 51, 0.3), 0 0 4px rgba(255, 51, 51, 0.2);
 }
 
-/* === VINTAGE PANEL STYLES === */
-.vintage-panel {
-  border: 1px solid var(--border-warm);
-  background: var(--dim-surface);
+/* === TERMINAL BORDERS === */
+.terminal-border {
+  border: 1px solid var(--border-color);
+  background: var(--panel-bg);
   box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.4),
-    inset 0 0 8px rgba(255, 51, 51, 0.02),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    0 0 15px rgba(0, 0, 0, 0.8),
+    inset 0 0 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 2px rgba(255, 51, 51, 0.05);
   backdrop-filter: blur(12px);
-  border-radius: 8px;
 }
 
-.vintage-panel-inner {
-  border: 1px solid rgba(180, 140, 80, 0.12);
-  background: rgba(13, 10, 7, 0.6);
-  border-radius: 6px;
+.terminal-panel {
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  background: rgba(10, 5, 5, 0.7);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
-/* === FILM GRAIN === */
-@keyframes grain {
+/* === CRT SCANLINES === */
+.scanlines {
+  background:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px);
+  pointer-events: none;
+}
+
+/* === CRT FLICKER === */
+@keyframes crt-flicker {
 
   0%,
   100% {
-    transform: translate(0, 0);
+    opacity: 1;
   }
 
-  10% {
-    transform: translate(-2%, -3%);
+  3% {
+    opacity: 0.97;
   }
 
-  20% {
-    transform: translate(3%, 1%);
+  6% {
+    opacity: 1;
   }
 
-  30% {
-    transform: translate(-1%, -2%);
+  7.5% {
+    opacity: 0.95;
   }
 
-  40% {
-    transform: translate(2%, 3%);
+  9% {
+    opacity: 1;
   }
 
   50% {
-    transform: translate(-3%, 1%);
+    opacity: 0.99;
   }
 
-  60% {
-    transform: translate(1%, -1%);
-  }
-
-  70% {
-    transform: translate(-2%, 2%);
+  52% {
+    opacity: 1;
   }
 
   80% {
-    transform: translate(3%, -3%);
+    opacity: 0.98;
   }
 
-  90% {
-    transform: translate(-1%, 2%);
+  82% {
+    opacity: 1;
   }
 }
 
-/* === AMBIENT GLOW BREATHING === */
-@keyframes ambientGlow {
+.crt-flicker {
+  animation: crt-flicker 8s infinite;
+}
+
+/* === BLINK CURSOR === */
+@keyframes blink {
 
   0%,
   100% {
-    opacity: 0.7;
-    transform: scale(1);
+    opacity: 1;
   }
 
   50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-}
-
-/* === FLOAT UP ENTRY === */
-@keyframes floatUp {
-  from {
     opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.float-up {
-  animation: floatUp 0.6s ease-out;
+.cursor-blink {
+  animation: blink 0.8s step-end infinite;
 }
 
-.float-up-1 {
-  animation: floatUp 0.6s ease-out 0.05s both;
-}
-
-.float-up-2 {
-  animation: floatUp 0.6s ease-out 0.1s both;
-}
-
-.float-up-3 {
-  animation: floatUp 0.6s ease-out 0.15s both;
-}
-
-.float-up-4 {
-  animation: floatUp 0.6s ease-out 0.2s both;
-}
-
-.float-up-5 {
-  animation: floatUp 0.6s ease-out 0.25s both;
-}
-
-.float-up-6 {
-  animation: floatUp 0.6s ease-out 0.3s both;
-}
-
-/* === HOVER LIFT === */
-.hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.08);
-}
-
-/* === SOFT PULSE === */
-@keyframes soft-pulse {
+/* === GLITCH === */
+@keyframes glitch {
 
   0%,
   100% {
-    opacity: 0.6;
+    transform: translate(0);
   }
 
-  50% {
-    opacity: 1;
+  20% {
+    transform: translate(-2px, 1px);
+  }
+
+  40% {
+    transform: translate(2px, -1px);
+  }
+
+  60% {
+    transform: translate(-1px, -1px);
+  }
+
+  80% {
+    transform: translate(1px, 2px);
   }
 }
 
-.soft-pulse {
-  animation: soft-pulse 3s ease-in-out infinite;
+.glitch-hover:hover {
+  animation: glitch 0.3s ease infinite;
+}
+
+/* === SCAN RAY === */
+@keyframes scan-ray {
+  0% {
+    top: -10%;
+  }
+
+  100% {
+    top: 110%;
+  }
+}
+
+.scan-ray {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to bottom,
+      transparent,
+      rgba(255, 51, 51, 0.08),
+      transparent);
+  animation: scan-ray 6s linear infinite;
+  pointer-events: none;
 }
 
 /* === FADE IN === */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(2px);
   }
 
   to {
@@ -248,137 +244,125 @@ body {
 }
 
 .fade-in {
-  animation: fadeIn 0.5s ease-out;
+  animation: fadeIn 0.3s ease-out;
 }
 
-/* === STAGGER FADE === */
-.stagger-1 {
-  animation: fadeIn 0.5s ease-out 0.1s both;
-}
-
-.stagger-2 {
-  animation: fadeIn 0.5s ease-out 0.2s both;
-}
-
-.stagger-3 {
-  animation: fadeIn 0.5s ease-out 0.3s both;
-}
-
-.stagger-4 {
-  animation: fadeIn 0.5s ease-out 0.4s both;
-}
-
-/* === RECORD SPIN === */
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.spin-slow {
-  animation: spin-slow 8s linear infinite;
-}
-
-/* === VU METER BAR === */
-@keyframes vu-bounce {
+/* === TYPING === */
+@keyframes typing-cursor {
 
   0%,
   100% {
-    width: 40%;
+    border-color: var(--neon-red);
   }
 
-  15% {
-    width: 85%;
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* === NOISE GRAIN === */
+@keyframes noise {
+
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+
+  10% {
+    background-position: -5% -10%;
+  }
+
+  20% {
+    background-position: -15% 5%;
   }
 
   30% {
-    width: 60%;
+    background-position: 7% -25%;
   }
 
-  45% {
-    width: 90%;
+  40% {
+    background-position: 20% 25%;
+  }
+
+  50% {
+    background-position: -25% 10%;
   }
 
   60% {
-    width: 50%;
+    background-position: 15% 5%;
   }
 
-  75% {
-    width: 75%;
+  70% {
+    background-position: 0% 15%;
+  }
+
+  80% {
+    background-position: 25% 35%;
   }
 
   90% {
-    width: 45%;
+    background-position: -10% 10%;
   }
 }
 
-.vu-bar {
-  animation: vu-bounce 4s ease-in-out infinite;
+/* === PULSE DOT === */
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 4px currentColor;
+  }
+
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 8px currentColor;
+  }
 }
 
-/* === SCANLINES (subtle analog) === */
-.scanlines-subtle {
-  background:
-    repeating-linear-gradient(0deg,
-      transparent,
-      transparent 3px,
-      rgba(0, 0, 0, 0.03) 3px,
-      rgba(0, 0, 0, 0.03) 4px);
-  pointer-events: none;
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
 }
 
-/* === SESSION CARD === */
+/* === SESSION CARD HOVER === */
 .session-card {
-  transition: all 0.3s ease;
-  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  position: relative;
 }
 
-.session-card:hover {
-  border-color: rgba(212, 148, 58, 0.3);
-  background: rgba(212, 148, 58, 0.05);
-  transform: translateX(4px);
+.session-card::before {
+  content: '>';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--neon-red);
+  opacity: 0;
+  transition: all 0.2s ease;
+  text-shadow: 0 0 5px rgba(255, 51, 51, 0.5);
 }
 
-.session-card.active {
-  border-color: rgba(212, 148, 58, 0.4);
-  background: rgba(212, 148, 58, 0.08);
+.session-card:hover::before,
+.session-card.active::before {
+  opacity: 1;
+  left: -12px;
 }
 
 /* === STATUS BADGES === */
 .badge-pending {
-  color: var(--warm-orange);
+  color: var(--neon-orange);
   border: 1px solid rgba(255, 107, 0, 0.3);
   background: rgba(255, 107, 0, 0.1);
 }
 
 .badge-approved {
-  color: #6dbe6d;
-  border: 1px solid rgba(109, 190, 109, 0.3);
-  background: rgba(109, 190, 109, 0.1);
+  color: #00ff88;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(0, 255, 136, 0.1);
 }
 
 .badge-rejected {
   color: var(--neon-red);
   border: 1px solid rgba(255, 51, 51, 0.3);
   background: rgba(255, 51, 51, 0.1);
-}
-
-/* === DIAL/KNOB === */
-.dial {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid rgba(180, 140, 80, 0.4);
-  background: radial-gradient(circle at 40% 35%, rgba(180, 140, 80, 0.3), rgba(13, 10, 7, 0.8));
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-}
-
-/* === WARM DIVIDER === */
-.warm-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.2), transparent);
 }

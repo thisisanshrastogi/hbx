@@ -1,35 +1,60 @@
-import AmbientWaveform from "@/components/AmbientWaveform";
-
 export default function Home() {
   return (
-    <div className="h-full w-full flex flex-col items-center justify-center text-center px-4 pt-30">
+    <div className="h-full w-full flex flex-col items-center justify-center text-center px-4 fade-in">
 
-      {/* Title */}
-      <h1 className="font-preandory text-3xl sm:text-4xl md:text-5xl tracking-[0.25em] text-[#ff6b00] glow-orange mb-2 float-up-1">
+      {/* ASCII Art Logo */}
+      <pre className="text-[#ff3333] text-[8px] sm:text-[10px] md:text-xs leading-tight mb-6 glow-red select-none whitespace-pre font-mono tracking-widest">
+        {`
+ ██╗  ██╗ ██████╗ ██╗  ██╗
+ ██║  ██║ ██╔══██╗╚██╗██╔╝
+ ███████║ ██████╔╝ ╚███╔╝ 
+ ██╔══██║ ██╔══██╗ ██╔██╗ 
+ ██║  ██║ ██████╔╝██╔╝ ██╗
+ ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝
+`}
+      </pre>
+
+      {/* Subtitle */}
+      <h1 className="text-lg sm:text-xl md:text-2xl text-[#ff6b00] glow-orange tracking-[0.3em] mb-2 font-light">
         HOW I BUILT X
       </h1>
-
-      <p className="text-xs sm:text-sm text-[#8c6e4a] tracking-[0.3em] mb-6 font-light uppercase float-up-2">
-        Speaker Series · IIIT Kottayam
+      <p className="text-[10px] sm:text-xs text-gray-600 tracking-[0.2em] mb-8 max-w-sm">
+        SPEAKER SERIES — IIIT KOTTAYAM
       </p>
 
-      {/* Ambient Waveform — live audio visualization */}
-      <div className="w-full max-w-lg h-16 mb-6 float-up-3 opacity-80">
-        <AmbientWaveform />
+      {/* System Info Block */}
+      <div className="max-w-lg w-full text-left font-mono text-[11px] sm:text-xs mb-8">
+        <div className="border border-[#ff3333]/20 rounded bg-black/40 p-4 space-y-1.5">
+          <div className="text-gray-600 mb-3 text-[10px] tracking-[0.15em]">── SYSTEM STATUS ──</div>
+
+          <div className="flex justify-between">
+            <span className="text-gray-500">TERMINAL</span>
+            <span className="text-[#ff6b00]">ACTIVE <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#ff6b00] pulse-dot ml-1 align-middle" /></span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-gray-500">VERSION</span>
+            <span className="text-[#ff3333]">v2.0.0</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-gray-500">PROTOCOL</span>
+            <span className="text-[#ffcc00]">ENCRYPTED</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-gray-500">STATUS</span>
+            <span className="text-gray-400">AWAITING INPUT...</span>
+          </div>
+        </div>
       </div>
 
-      {/* Description card */}
-      <div className="max-w-md w-full vintage-panel-inner p-5 text-left hover-lift float-up-4">
-        <p className="text-[#b89870] text-sm leading-relaxed">
-          Deep dives with student creators who&apos;ve built remarkable things.
-          Select an episode to explore the project, and submit
-          your questions.
-        </p>
+      {/* Prompt */}
+      <div className="flex items-center gap-2 text-sm sm:text-base">
+        <span className="text-[#ff6b00]">$</span>
+        <span className="text-[#ff3333] glow-red tracking-wider">SELECT A SESSION TO BEGIN</span>
+        <span className="w-2 h-4 bg-[#ff3333] cursor-blink" />
       </div>
 
-      {/* Select prompt */}
-      <p className="mt-8 text-[10px] text-[#8c6e4a]/40 tracking-[0.2em] float-up-5">
-        ← SELECT AN EPISODE TO BEGIN
+      <p className="text-[10px] text-gray-600 mt-4 tracking-wider">
+        ← USE THE SESSIONS PANEL
       </p>
 
     </div>

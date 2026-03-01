@@ -1,63 +1,51 @@
-import WarmParticles from "./WarmParticles";
+import MatrixRain from "./MatrixRain";
 
 export default function RetroBackground() {
     return (
-        <div className="fixed inset-0 z-0 overflow-hidden" style={{ background: 'linear-gradient(160deg, #0d0a07 0%, #1a1208 40%, #0f0b06 100%)' }}>
+        <div className="fixed inset-0 z-0 overflow-hidden bg-[#0a0505]">
+            {/* Matrix Rain */}
+            <MatrixRain />
 
-            {/* Floating warm particles — dust in studio light */}
-            <WarmParticles />
-
-            {/* Warm radial glow — like a desk lamp in a studio */}
+            {/* Grid overlay — oscilloscope / graph paper feel */}
             <div
-                className="absolute pointer-events-none"
+                className="absolute inset-0 pointer-events-none opacity-[0.04]"
                 style={{
-                    width: '120vw',
-                    height: '120vh',
-                    top: '-20%',
-                    left: '-10%',
-                    background: 'radial-gradient(ellipse at 30% 30%, rgba(255, 107, 0, 0.06) 0%, transparent 60%)',
-                    animation: 'ambientGlow 8s ease-in-out infinite',
+                    backgroundImage: `
+                        linear-gradient(rgba(255,51,51,0.5) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,51,51,0.5) 1px, transparent 1px)
+                    `,
+                    backgroundSize: '60px 60px',
                 }}
             />
 
-            {/* Secondary warm glow — bottom right, breathing */}
+            {/* Noise grain texture */}
             <div
-                className="absolute pointer-events-none"
+                className="absolute inset-0 pointer-events-none opacity-[0.03] mix-blend-overlay"
                 style={{
-                    width: '80vw',
-                    height: '80vh',
-                    bottom: '-10%',
-                    right: '-10%',
-                    background: 'radial-gradient(ellipse at 70% 70%, rgba(255, 51, 51, 0.04) 0%, transparent 60%)',
-                    animation: 'ambientGlow 12s ease-in-out infinite reverse',
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")`,
+                    backgroundSize: '128px 128px',
+                    animation: 'noise 0.5s steps(8) infinite',
                 }}
             />
 
-            {/* Film grain texture */}
-            <div
-                className="absolute inset-0 pointer-events-none opacity-[0.04] mix-blend-overlay"
-                style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")`,
-                    backgroundSize: '200px 200px',
-                    animation: 'grain 0.8s steps(6) infinite',
-                }}
-            />
-
-            {/* Subtle horizontal lines — old film */}
-            <div
-                className="absolute inset-0 pointer-events-none opacity-[0.015]"
-                style={{
-                    backgroundImage: 'repeating-linear-gradient(0deg, rgba(245, 234, 214, 0.4), transparent 1px, transparent 4px)',
-                }}
-            />
-
-            {/* Vignette */}
+            {/* CRT vignette — darker edges, slightly brighter center */}
             <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                    background: 'radial-gradient(ellipse at center, transparent 0%, transparent 50%, rgba(0,0,0,0.5) 90%, rgba(0,0,0,0.8) 100%)',
+                    background: 'radial-gradient(ellipse at center, transparent 0%, transparent 40%, rgba(0,0,0,0.6) 80%, rgba(0,0,0,0.95) 100%)',
                 }}
             />
+
+            {/* Subtle warm center glow */}
+            <div
+                className="absolute inset-0 pointer-events-none opacity-20"
+                style={{
+                    background: 'radial-gradient(ellipse at center, rgba(255,51,51,0.15) 0%, transparent 60%)',
+                }}
+            />
+
+            {/* Rolling scan ray */}
+            <div className="scan-ray" />
         </div>
     );
 }
