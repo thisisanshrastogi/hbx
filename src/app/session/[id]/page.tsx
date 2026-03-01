@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, use } from "react";
-import { Send, User as UserIcon, ShieldAlert, Lock } from "lucide-react";
+import { Send, Lock, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { db } from "@/lib/firebase";
 import { doc, getDoc, collection, addDoc, serverTimestamp, query, where, orderBy, onSnapshot } from "firebase/firestore";
@@ -112,110 +112,155 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
     };
 
     if (loading) {
-        return <div className="p-8 text-[#ffcc00] font-mono animate-pulse">Loading session details...</div>;
+        return (
+            <div className="p-8 text-[#d4943a] text-sm flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#d4943a] soft-pulse" />
+                Loading episode...
+            </div>
+        );
     }
 
     if (!session) {
-        return <div className="p-8 text-red-500 font-mono">Session not found.</div>;
+        return (
+            <div className="p-8 text-sm">
+                <span className="text-[#a83232]">Episode not found.</span>
+                <span className="text-[#8c6e4a] ml-2">This session may have been removed.</span>
+            </div>
+        );
     }
 
     return (
-        <div className="flex flex-col xl:flex-row gap-8">
+        <div className="flex flex-col xl:flex-row gap-6 fade-in">
 
-            {/* Session/Speaker Details Column */}
-            <div className="flex-1 shrink-0 flex flex-col gap-6">
+            {/* ═══ EPISODE DETAILS ═══ */}
+            <div className="flex-1 shrink-0 flex flex-col gap-5">
 
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 border-b border-red-500/20 pb-6">
-                    <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-[#ff3333] shrink-0 grayscale relative shadow-[0_0_15px_rgba(255,51,51,0.5)]">
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent z-10" />
-                        {session.imageUrl ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img src={session.imageUrl} alt={session.title} className="w-full h-full object-cover" />
-                        ) : (
-                            <div className="w-full h-full bg-zinc-800 flex items-center justify-center text-zinc-600 font-mono text-sm">
-                                AVATAR
-                            </div>
-                        )}
+                {/* Speaker Header */}
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-5">
+                    {/* Speaker photo — vintage circular frame */}
+                    <div className="relative w-28 h-28 shrink-0">
+                        <div className="absolute inset-0 rounded-full border-2 border-[#ff3333]/25" />
+                        <div className="absolute inset-1 rounded-full overflow-hidden">
+                            {session.imageUrl ? (
+                                /* eslint-disable-next-line @next/next/no-img-element */
+                                <img
+                                    src={session.imageUrl}
+                                    alt={session.title}
+                                    className="w-full h-full object-cover"
+                                    style={{ filter: 'sepia(15%) contrast(1.05) brightness(0.95)' }}
+                                />
+                            ) : (
+                                <img
+                                    src='/logo.png'
+                                    alt={session.title}
+                                    className="w-full h-full object-cover"
+                                    style={{ filter: 'sepia(15%) contrast(1.05) brightness(0.95)' }}
+                                />
+                            )}
+                        </div>
+                        {/* Record grooves around photo */}
+                        <div className="absolute -inset-1 rounded-full border border-[#8c6e4a]/8" />
+                        <div className="absolute -inset-2 rounded-full border border-[#8c6e4a]/5" />
                     </div>
-                    <div className="text-center sm:text-left">
-                        <h1 className="text-4xl sm:text-5xl font-preandory text-[#ffaa00] neon-text tracking-wider mb-2">
+
+                    <div className="text-center sm:text-left flex-1">
+                        <h1 className="text-2xl sm:text-3xl font-semibold text-[#e8dcc8] tracking-wider mb-1" style={{ fontFamily: 'var(--font-display), sans-serif' }}>
                             {session.title}
                         </h1>
-                        <h2 className="text-xl font-playfair text-[#ff5555] neon-text-subtle tracking-widest mb-4">
-                            Speaker: {session.speakerName}
+                        <h2 className="text-sm text-[#ff6b00] glow-orange tracking-[0.15em] mb-3">
+                            with {session.speakerName}
                         </h2>
-                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-[#ffcc00] font-mono tracking-wider font-bold text-sm">
-                            <span className="bg-[#ffcc00]/10 px-2 py-1 rounded">{session.venue}</span>
-                            <span className="bg-[#ffcc00]/10 px-2 py-1 rounded">{session.time}</span>
-                            <span className="bg-[#ffcc00]/10 px-2 py-1 rounded">{session.date}</span>
+
+                        {/* Meta tags — warm pill style */}
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[10px] tracking-wider">
+                            <span className="px-2.5 py-1 rounded-full border border-[#d4943a]/20 text-[#b89870] bg-[#d4943a]/5">
+                                {session.venue}
+                            </span>
+                            <span className="px-2.5 py-1 rounded-full border border-[#d4943a]/20 text-[#b89870] bg-[#d4943a]/5">
+                                {session.time}
+                            </span>
+                            <span className="px-2.5 py-1 rounded-full border border-[#d4943a]/20 text-[#b89870] bg-[#d4943a]/5">
+                                {session.date}
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div>
-                    <h3 className="text-2xl font-playfair text-white tracking-widest mb-3">
-                        PROJECT: <span className="text-orange-400 font-bold drop-shadow-[0_0_8px_rgba(255,107,0,0.5)]">{session.projectTitle}</span>
+                <div className="warm-divider" />
+
+                {/* Project Details */}
+                <div className="stagger-2">
+                    <div className="text-[10px] text-[#8c6e4a]/60 tracking-[0.2em] mb-2 uppercase">The Project</div>
+                    <h3 className="text-lg font-semibold text-[#e8dcc8] tracking-wider mb-2" style={{ fontFamily: 'var(--font-display), sans-serif' }}>
+                        {session.projectTitle}
                     </h3>
-                    <p className="text-gray-200 font-inter mb-6 text-lg">
+                    <p className="text-[#b89870] text-sm leading-relaxed mb-5">
                         {session.projectDescription}
                     </p>
 
-                    <div className="bg-black/30 p-4 rounded-lg border border-zinc-800">
-                        <p className="text-xs text-gray-500 font-mono mb-3 uppercase tracking-wider">System Capabilities:</p>
-                        <ul className="space-y-2 text-gray-300 font-inter font-light text-sm">
+                    {/* Key Features */}
+                    <div className="vintage-panel-inner p-4">
+                        <div className="text-[10px] text-[#8c6e4a]/60 tracking-[0.2em] mb-3 uppercase">Key Features</div>
+                        <ul className="space-y-2.5 text-sm">
                             {session.keyFeatures?.map((feature: string, i: number) => (
-                                <li key={i} className="flex items-center gap-2">
-                                    <span className="text-orange-500 shrink-0">❖</span> {feature}
+                                <li key={i} className="flex items-start gap-3 text-[#b89870]">
+                                    <span className="text-[#ff6b00] shrink-0 mt-0.5">◆</span>
+                                    <span>{feature}</span>
                                 </li>
                             ))}
                         </ul>
                     </div>
                 </div>
-
             </div>
 
-            {/* Terminal Query Column (Questions Form) */}
-            <div className="xl:w-1/2 shrink-0 flex flex-col">
-                <div className="flex-1 bg-black/60 retro-border rounded-xl p-6 flex flex-col">
-                    <h3 className="font-mono text-[#ffcc00] text-lg tracking-widest mb-6 flex items-center gap-2 border-b border-[#ffcc00]/20 pb-3">
-                        ASK A QUESTION
-                    </h3>
+            {/* ═══ QUESTION PANEL ═══ */}
+            <div className="xl:w-[45%] shrink-0 flex flex-col stagger-3">
+                <div className="flex-1 vintage-panel p-5 flex flex-col">
+
+                    {/* Panel header */}
+                    <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-[#d4943a]/10">
+                        <div className="w-2 h-2 rounded-full bg-[#ff3333] soft-pulse" />
+                        <span className="text-[11px] text-[#ff6b00] tracking-[0.2em] uppercase font-medium">
+                            Ask a Question
+                        </span>
+                    </div>
 
                     {user ? (
                         session.isActive === false ? (
-                            <div className="flex-1 flex flex-col items-center justify-center text-center bg-black/40 border border-zinc-800 rounded-lg p-6">
-                                <div className="w-16 h-16 rounded-full bg-zinc-800 flex items-center justify-center mb-4 text-zinc-500">
-                                    <Lock size={32} />
-                                </div>
-                                <p className="text-gray-400 font-mono tracking-widest text-sm max-w-[250px] leading-relaxed">
-                                    QUESTIONS FOR THIS SESSION HAVE BEEN DISABLED.
+                            <div className="flex-1 flex flex-col items-center justify-center text-center p-6">
+                                <Lock size={24} className="text-[#8c6e4a]/40 mb-3" />
+                                <p className="text-[#8c6e4a] text-xs tracking-wider max-w-[250px] leading-relaxed">
+                                    Questions for this episode have been closed.
                                 </p>
                             </div>
                         ) : (
-                            <form onSubmit={handleSubmit} className="flex flex-col gap-4 flex-1">
-                                <div className="flex flex-col gap-2 flex-1 relative group">
-                                    <div className="absolute -inset-0.5 bg-gradient-to-r from-[#ff3333] to-[#ffaa00] rounded-lg blur opacity-10 group-focus-within:opacity-30 transition duration-500" />
+                            <form onSubmit={handleSubmit} className="flex flex-col gap-3 flex-1">
+                                <div className="flex-1">
                                     <textarea
                                         id="question"
                                         value={question}
                                         onChange={(e) => setQuestion(e.target.value)}
-                                        placeholder="Type your question for the speaker... (Anonymous)"
-                                        className="w-full h-full min-h-[150px] bg-zinc-900 border border-zinc-700/50 rounded-lg p-4 text-white focus:outline-none focus:border-[#ffaa00] transition-all font-mono resize-none relative z-10"
+                                        placeholder="What would you like to ask the speaker?"
+                                        className="w-full h-full min-h-[120px] bg-[#0d0a07]/60 border border-[#5c3a1e]/30 rounded-lg p-4 text-[#e8dcc8] text-sm focus:outline-none focus:border-[#d4943a]/40 transition-all resize-none placeholder:text-[#8c6e4a]/40"
+                                        style={{ fontFamily: 'var(--font-display), sans-serif' }}
                                         required
                                     />
                                 </div>
 
-                                <div className="flex items-center justify-between mt-2">
-                                    <span className="text-xs text-gray-400 font-mono">
-                                        ASKING AS: <span className="text-white">{randomName}</span>
+                                <div className="flex items-center justify-between mt-1">
+                                    <span className="text-[10px] text-[#8c6e4a]/60 tracking-wider">
+                                        Asking as <span className="text-[#d4943a]">{randomName}</span>
                                     </span>
                                     <button
                                         type="submit"
                                         disabled={isSubmitted || !question.trim()}
-                                        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#ff3333] to-orange-600 hover:from-[#ff5555] hover:to-orange-500 text-white font-mono font-bold tracking-widest rounded transition-all shadow-[0_0_15px_rgba(255,51,51,0.5)] hover:shadow-[0_0_25px_rgba(255,51,51,0.8)] disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed"
+                                        className="flex items-center gap-2 px-4 py-2 bg-[#ff3333] hover:bg-[#ff5555] text-white text-xs font-semibold tracking-[0.1em] rounded-md transition-all shadow-[0_2px_12px_rgba(255,51,51,0.2)] hover:shadow-[0_2px_20px_rgba(255,51,51,0.3)] disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
-                                        {isSubmitted ? "SUBMITTED!" : "SUBMIT"}
-                                        {!isSubmitted && <Send size={16} />}
+                                        {isSubmitted ? (
+                                            <span>✓ Sent!</span>
+                                        ) : (
+                                            <>SUBMIT <Send size={12} /></>
+                                        )}
                                     </button>
                                 </div>
                             </form>
@@ -223,18 +268,19 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                     ) : (
                         <div className="flex-1 flex flex-col items-center justify-center text-center">
                             {authLoading ? (
-                                <p className="text-[#ffcc00] font-mono animate-pulse">Establishing secure connection...</p>
+                                <div className="flex items-center gap-2 text-xs text-[#d4943a]">
+                                    <div className="w-2 h-2 rounded-full bg-[#ff6b00] soft-pulse" />
+                                    Connecting...
+                                </div>
                             ) : (
                                 <>
-                                    <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mb-4 text-[#ff3333]">
-                                        <ShieldAlert size={32} />
-                                    </div>
-                                    <p className="text-lg text-gray-300 font-mono mb-6 max-w-xs leading-relaxed">
-                                        PLEASE SIGN IN TO ASK QUESTIONS.
+                                    <ShieldAlert size={24} className="text-[#8c6e4a]/40 mb-3" />
+                                    <p className="text-xs text-[#8c6e4a] mb-5 max-w-xs leading-relaxed tracking-wider">
+                                        Sign in with your college account to ask questions.
                                     </p>
                                     <button
                                         onClick={signInWithGoogle}
-                                        className="px-8 py-3 bg-[#ffcc00] text-black hover:bg-white transition-colors rounded font-mono font-bold tracking-wider shadow-[0_0_15px_rgba(255,204,0,0.5)]"
+                                        className="px-6 py-2.5 bg-[#ff6b00] text-white hover:bg-[#ff8533] transition-colors rounded-md text-xs font-semibold tracking-[0.1em] shadow-[0_2px_12px_rgba(255,107,0,0.2)]"
                                     >
                                         SIGN IN WITH GOOGLE
                                     </button>
@@ -242,52 +288,58 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                             )}
                         </div>
                     )}
-                    {/* Past Queries */}
+
+                    {/* User's Past Questions */}
                     {user && userQuestions.length > 0 && (
-                        <div className="mt-4 border-t border-zinc-800 pt-6 flex-1 flex flex-col min-h-0">
-                            <h4 className="font-mono text-sm text-gray-500 mb-4 shrink-0">YOUR RECENT QUESTIONS</h4>
-                            <div className="flex-1 overflow-y-auto pr-2 space-y-3">
+                        <div className="mt-4 pt-4 flex-1 flex flex-col min-h-0">
+                            <div className="warm-divider mb-4" />
+                            <div className="text-[10px] text-[#8c6e4a]/60 tracking-[0.2em] mb-3 shrink-0 uppercase">
+                                Your Questions
+                            </div>
+                            <div className="flex-1 overflow-y-auto pr-2 space-y-2">
                                 {userQuestions.map((q) => (
-                                    <div key={q.id} className="bg-black/50 border border-zinc-800 rounded p-3 text-sm">
-                                        <div className="flex justify-between items-start mb-2">
-                                            <span className="text-gray-400 font-mono text-xs">Question ID: {q.id.slice(0, 8)}</span>
-                                            <span className={`text-[10px] px-2 py-0.5 rounded font-mono 
-                                                ${q.status === 'Approved' ? 'bg-green-500/10 text-green-400 border border-green-500/20'
-                                                    : q.status === 'Rejected' ? 'bg-red-500/10 text-red-500 border border-red-500/20'
-                                                        : 'bg-orange-500/10 text-orange-400 border border-orange-500/20'}`}>
+                                    <div key={q.id} className="vintage-panel-inner p-3 text-xs">
+                                        <div className="flex justify-between items-start mb-1.5">
+                                            <span className="text-[#8c6e4a]/50 text-[10px]">#{q.id.slice(0, 6)}</span>
+                                            <span className={`text-[9px] px-2 py-0.5 rounded-full tracking-wider
+                                                ${q.status === 'Approved' ? 'badge-approved'
+                                                    : q.status === 'Rejected' ? 'badge-rejected'
+                                                        : 'badge-pending'}`}>
                                                 {q.status}
                                             </span>
                                         </div>
-                                        <p className="text-gray-300 font-inter">{q.text}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                    {/* Approved Queries */}
-                    {approvedQuestions.length > 0 && (
-                        <div className="mt-8 border-t border-zinc-800 pt-6 flex-1 flex flex-col min-h-0">
-                            <h4 className="font-mono text-sm text-green-500/80 mb-4 shrink-0 flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                                APPROVED PUBLIC QUESTIONS
-                            </h4>
-                            <div className="flex-1 overflow-y-auto pr-2 space-y-3 mb-4">
-                                {approvedQuestions.map((q) => (
-                                    <div key={q.id} className="bg-green-500/10 border border-green-500/30 rounded p-3 text-sm">
-                                        <div className="flex justify-between items-start mb-2">
-                                            <span className="text-gray-300 font-bold font-mono text-xs text-green-400">{q.userName || "Anonymous"} asks:</span>
-                                        </div>
-                                        <p className="text-gray-200 font-inter">{q.text}</p>
+                                        <p className="text-[#b89870]">{q.text}</p>
                                     </div>
                                 ))}
                             </div>
                         </div>
                     )}
 
+                    {/* Approved Public Questions */}
+                    {approvedQuestions.length > 0 && (
+                        <div className="mt-4 pt-4 flex-1 flex flex-col min-h-0">
+                            <div className="warm-divider mb-4" />
+                            <div className="text-[10px] text-[#6dbe6d]/60 tracking-[0.2em] mb-3 shrink-0 flex items-center gap-2 uppercase">
+                                <div className="w-1.5 h-1.5 rounded-full bg-[#6dbe6d] soft-pulse" />
+                                Community Questions
+                            </div>
+                            <div className="flex-1 overflow-y-auto pr-2 space-y-2 mb-2">
+                                {approvedQuestions.map((q) => (
+                                    <div key={q.id} className="badge-approved rounded-lg p-3 text-xs">
+                                        <div className="mb-1.5">
+                                            <span className="font-medium text-[#6dbe6d] text-[10px] tracking-wider">
+                                                {q.userName || "Anonymous"}
+                                            </span>
+                                        </div>
+                                        <p className="text-[#b89870]">{q.text}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
 
                 </div>
             </div>
-
         </div>
     );
 }

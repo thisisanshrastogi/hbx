@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Space_Grotesk, DM_Mono } from "next/font/google";
 import "./globals.css";
 import RetroBackground from "@/components/RetroBackground";
 import { AuthProvider } from "@/context/AuthContext";
 import DesktopLayout from "@/components/DesktopLayout";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmMono = DM_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -28,10 +30,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${inter.variable} antialiased font-sans h-screen w-screen overflow-hidden flex flex-col`}
+        className={`${spaceGrotesk.variable} ${dmMono.variable} antialiased h-screen w-screen overflow-hidden flex flex-col`}
+        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
       >
         <RetroBackground />
-        <div className="absolute inset-0 scanlines z-50 pointer-events-none" />
+        <div className="absolute inset-0 scanlines-subtle z-50 pointer-events-none" />
         <AuthProvider>
           <DesktopLayout>
             {children}
