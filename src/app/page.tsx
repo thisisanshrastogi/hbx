@@ -10,7 +10,7 @@ export default function Home() {
       </h1>
 
       <p className="text-xs sm:text-sm text-[#8c6e4a] tracking-[0.3em] mb-6 font-light uppercase float-up-2">
-        Speaker Series · IIIT Kottayam
+        Speaker Series · GDG IIIT Kottayam
       </p>
 
       {/* Ambient Waveform — live audio visualization */}
