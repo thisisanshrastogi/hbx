@@ -130,7 +130,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
     }
 
     return (
-        <div className="flex flex-col xl:flex-row gap-6 fade-in">
+        <div className="flex flex-col xl:flex-row gap-6 fade-in ">
 
             {/* ══════ SESSION DOSSIER ══════ */}
             <div className="flex-1 shrink-0 flex flex-col gap-5">
@@ -168,13 +168,13 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                         {/* Meta tags */}
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[10px] tracking-wider">
                             <span className="px-2 py-1 rounded border border-[#ffcc00]/20 text-[#ffcc00] bg-[#ffcc00]/5">
-                                📍 {session.venue}
+                                {session.venue}
                             </span>
                             <span className="px-2 py-1 rounded border border-[#ffcc00]/20 text-[#ffcc00] bg-[#ffcc00]/5">
-                                🕐 {session.time}
+                                {session.time}
                             </span>
                             <span className="px-2 py-1 rounded border border-[#ffcc00]/20 text-[#ffcc00] bg-[#ffcc00]/5">
-                                📅 {session.date}
+                                {session.date}
                             </span>
                         </div>
                     </div>

@@ -74,7 +74,7 @@ export default function MatrixRain() {
         <canvas
             ref={canvasRef}
             className="fixed inset-0 z-0 pointer-events-none"
-            style={{ opacity: 0.3 }}
+            style={{ opacity: 0.8 }}
         />
     );
 }
