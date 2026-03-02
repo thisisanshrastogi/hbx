@@ -19,7 +19,7 @@ export default function Home() {
         HOW I BUILT X
       </h1>
       <p className="text-[10px] sm:text-xs text-gray-600 tracking-[0.2em] mb-8 max-w-sm">
-        SPEAKER SERIES — IIIT KOTTAYAM
+        SPEAKER SERIES — GDG IIIT KOTTAYAM
       </p>
 
       {/* System Info Block */}
