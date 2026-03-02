@@ -2,10 +2,10 @@ import WarmParticles from "./WarmParticles";
 
 export default function RetroBackground() {
     return (
-        <div className="fixed inset-0 z-0 overflow-hidden" style={{ background: 'linear-gradient(160deg, #0d0a07 0%, #1a1208 40%, #0f0b06 100%)' }}>
+        <div className="fixed inset-0 z-0 overflow-hidden" style={{ background: 'linear-gradient(160deg, #000000 0%, #111111 40%, #0f0b06 100%)' }}>
 
             {/* Floating warm particles — dust in studio light */}
-            <WarmParticles />
+            {/*     <WarmParticles /> */}
 
             {/* Warm radial glow — like a desk lamp in a studio */}
             <div

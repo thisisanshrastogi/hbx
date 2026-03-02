@@ -62,10 +62,10 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                             className="w-8 h-8 sm:w-10 sm:h-10 object-contain opacity-85 drop-shadow-[0_0_12px_rgba(255,107,0,0.5)]"
                         /> */}
                         <div>
-                            <span className="font-preandory text-xl sm:text-2xl tracking-[0.1em] text-[#ff6b00] glow-orange leading-none">
+                            <span className="font-preandory text-xl sm:text-2xl tracking-[0.1em] text-[#ff7f00] glow-orange leading-none">
                                 HOW I BUILT X
                             </span>
-                            <span className="hidden sm:block text-[9px] tracking-[0.3em] text-[#ff3333]/60 mt-0.5 uppercase">
+                            <span className="hidden sm:block text-[9px] tracking-[0.3em] text-[#ff4444] mt-0.5 uppercase">
                                 Speaker Series
                             </span>
                         </div>
@@ -75,28 +75,28 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                 <div className="flex items-center gap-3 sm:gap-5 text-xs">
                     {/* VU Meter */}
                     <div className="hidden md:flex items-center gap-2">
-                        <span className="text-[9px] text-[#ff3333]/60 tracking-wider">SIGNAL</span>
-                        <div className="w-20 h-2 bg-[#1a1208] rounded-full overflow-hidden border border-[#ff3333]/20">
+                        <span className="text-[9px] text-[#ff4444] tracking-wider">SIGNAL</span>
+                        <div className="w-20 h-2 bg-[#111111] rounded-full overflow-hidden border border-[#ff4444]/20">
                             <div className="h-full rounded-full vu-bar" style={{
-                                background: 'linear-gradient(90deg, #6dbe6d, #ffcc00, #ff6b00, #ff3333)'
+                                background: 'linear-gradient(90deg, #6dbe6d, #ffcc00, #ff7f00, #ff4444)'
                             }} />
                         </div>
                     </div>
 
                     {isAdmin && (
-                        <Link href="/admin" className="text-[#ff3333] hover:text-[#ff6b00] transition-colors border border-[#ff3333]/30 px-2.5 py-1 rounded-md text-[10px] tracking-wider hover:bg-[#ff3333]/10">
+                        <Link href="/admin" className="text-[#ff4444] hover:text-[#ff7f00] transition-colors border border-[#ff4444]/30 px-2.5 py-1 rounded-md text-[10px] tracking-wider hover:bg-[#ff4444]/10">
                             ADMIN
                         </Link>
                     )}
 
                     {user ? (
                         <div className="flex items-center gap-3">
-                            <span className="text-[#8c6e4a] hidden md:inline text-[11px]">
+                            <span className="text-[#a3a3a3] hidden md:inline text-[11px]">
                                 {user.displayName?.split(' ')[0]}
                             </span>
                             <button
                                 onClick={signOut}
-                                className="text-[#b89870] border border-[#b89870]/25 px-2.5 py-1 rounded-md hover:text-[#f5ead6] hover:border-[#b89870]/40 transition-all text-[10px] tracking-wider"
+                                className="text-[#d4d4d4] border border-[#d4d4d4]/25 px-2.5 py-1 rounded-md hover:text-[#f5ead6] hover:border-[#d4d4d4]/80 transition-all text-[10px] tracking-wider"
                             >
                                 SIGN OUT
                             </button>
@@ -104,7 +104,7 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                     ) : (
                         <button
                             onClick={signInWithGoogle}
-                            className="text-[#d4943a] bg-[#d4943a]/10 border border-[#d4943a]/30 px-3 py-1.5 rounded-md hover:bg-[#d4943a]/20 transition-all text-[10px] tracking-[0.15em] font-medium"
+                            className="text-[#ea580c] bg-[#ea580c]/10 border border-[#ea580c]/30 px-3 py-1.5 rounded-md hover:bg-[#ea580c]/20 transition-all text-[10px] tracking-[0.15em] font-medium"
                         >
                             SIGN IN
                         </button>
@@ -120,15 +120,15 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                     {/* Sidebar header */}
                     <div
                         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                        className="px-4 py-3 flex justify-between items-center border-b border-[#d4943a]/10 cursor-pointer md:cursor-default"
+                        className="px-4 py-3 flex justify-between items-center border-b border-[#ea580c]/10 cursor-pointer md:cursor-default"
                     >
                         <div className="flex items-center gap-2.5">
-                            <div className="w-2 h-2 rounded-full bg-[#ff3333] soft-pulse" />
-                            <span className="text-[11px] text-[#ff6b00] tracking-[0.2em] font-medium uppercase">
+                            <div className="w-2 h-2 rounded-full bg-[#ff4444] soft-pulse" />
+                            <span className="text-[11px] text-[#ff7f00] tracking-[0.2em] font-medium uppercase">
                                 Episodes
                             </span>
                         </div>
-                        <div className="md:hidden text-[#b89870] text-sm font-bold">
+                        <div className="md:hidden text-[#d4d4d4] text-sm font-bold">
                             {isSidebarOpen ? "−" : "+"}
                         </div>
                     </div>
@@ -136,7 +136,7 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                     {/* Session list */}
                     <div className={`overflow-y-auto px-3 py-2 flex-col gap-1 ${isSidebarOpen ? 'flex flex-1' : 'hidden md:flex md:flex-1'}`}>
                         {sessions.length === 0 && (
-                            <div className="text-[#8c6e4a] py-6 text-center text-xs italic opacity-60">
+                            <div className="text-[#a3a3a3] py-6 text-center text-xs italic opacity-60">
                                 No episodes yet...
                             </div>
                         )}
@@ -147,18 +147,18 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                                     key={s.id}
                                     href={`/session/${s.id}`}
                                     onClick={() => setIsSidebarOpen(false)}
-                                    className={`session-card hover-lift block px-3 py-3 rounded-md ${isActive ? 'active border-[#ff6b00]/30' : ''}`}
+                                    className={`session-card hover-lift block px-3 py-3 rounded-md ${isActive ? 'active border-[#ff7f00]/30' : ''}`}
                                 >
                                     <div className="flex items-start gap-3">
                                         {/* Episode number */}
-                                        <span className="text-[10px] text-[#8c6e4a] font-mono mt-0.5 shrink-0 w-5">
+                                        <span className="text-[10px] text-[#a3a3a3] font-mono mt-0.5 shrink-0 w-5">
                                             {String(sessions.length - index).padStart(2, '0')}
                                         </span>
                                         <div className="flex-1 min-w-0">
-                                            <div className={`text-[12px] font-semibold tracking-wider truncate ${isActive ? 'text-[#ff6b00] glow-orange' : 'text-[#e8dcc8]'}`}>
+                                            <div className={`text-[12px] font-semibold tracking-wider truncate ${isActive ? 'text-[#ff7f00] glow-orange' : 'text-[#ffffff]'}`}>
                                                 {s.title}
                                             </div>
-                                            <div className="flex items-center gap-2 mt-1 text-[10px] text-[#8c6e4a]">
+                                            <div className="flex items-center gap-2 mt-1 text-[10px] text-[#a3a3a3]">
                                                 <span>{s.speakerName}</span>
                                                 <span className="opacity-40">·</span>
                                                 <span className="opacity-60">{s.date}</span>
@@ -172,7 +172,7 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
 
                     {/* Sidebar footer */}
                     <div className="warm-divider" />
-                    <div className="px-4 py-2 text-[9px] text-[#8c6e4a]/60 tracking-wider flex items-center justify-between">
+                    <div className="px-4 py-2 text-[9px] text-[#a3a3a3] tracking-wider flex items-center justify-between">
                         <span>{sessions.length} episode{sessions.length !== 1 ? 's' : ''}</span>
                         <div className="flex items-center gap-1">
                             <div className="dial" style={{ width: '8px', height: '8px' }} />
@@ -184,10 +184,10 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
                 {/* ── MAIN CONTENT ── */}
                 <main className="flex-1 vintage-panel overflow-hidden relative flex flex-col">
                     {/* Content bar */}
-                    <div className="px-4 py-3 border-b border-[#d4943a]/10 flex items-center justify-between shrink-0">
+                    <div className="px-4 py-3 border-b border-[#ea580c]/10 flex items-center justify-between shrink-0">
                         <div className="flex items-center gap-2">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#ff3333]" />
-                            <span className="text-[10px] text-[#ff6b00]/70 tracking-[0.2em]">
+                            <div className="w-1.5 h-1.5 rounded-full bg-[#ff4444]" />
+                            <span className="text-[10px] text-[#ff7f00]/70 tracking-[0.2em]">
                                 {pathname === '/' ? 'WELCOME' : 'NOW PLAYING'}
                             </span>
                         </div>
@@ -216,16 +216,16 @@ export default function DesktopLayout({ children }: { children: React.ReactNode 
             </div>
 
             {/* ═══ FOOTER BAR ═══ */}
-            <div className="h-6 vintage-panel flex items-center justify-between px-4 text-[9px] text-[#8c6e4a]/50 tracking-wider shrink-0">
+            <div className="h-6 vintage-panel flex items-center justify-between px-4 text-[9px] text-[#a3a3a3]/90 tracking-wider shrink-0">
                 <div className="flex items-center gap-3">
-                    <span className="text-[#ff3333]/40 font-preandory text-[10px]">HBX</span>
+                    <span className="text-[#ff4444]/80 font-preandory text-[10px]">HBX</span>
                     <span className="hidden sm:inline opacity-40">│</span>
-                    <span className="hidden sm:inline">IIIT Kottayam Speaker Series</span>
+                    <span className="hidden sm:inline">A GDG IIIT Kottayam Project</span>
                 </div>
                 <div className="flex items-center gap-3">
                     <span className="hidden sm:inline">ANALOG BROADCAST</span>
                     <span className="opacity-40">│</span>
-                    <span className="text-[#ff6b00]/40">◉</span>
+                    <span className="text-[#ff7f00]/80">◉</span>
                     <span>{user ? user.displayName?.split(' ')[0] : 'Guest'}</span>
                 </div>
             </div>

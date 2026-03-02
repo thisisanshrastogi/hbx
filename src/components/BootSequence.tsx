@@ -50,7 +50,7 @@ export default function BootSequence({ children }: { children: React.ReactNode }
 
     return (
         <div
-            className={`fixed inset-0 z-[9999] bg-[#0a0505] flex items-center justify-center transition-opacity duration-500 ${fadeOut ? "opacity-0" : "opacity-100"}`}
+            className={`fixed inset-0 z-[9999] bg-[#000000] flex items-center justify-center transition-opacity duration-500 ${fadeOut ? "opacity-0" : "opacity-100"}`}
         >
             {/* CRT curvature effect */}
             <div className="absolute inset-0 rounded-[50px] overflow-hidden pointer-events-none"
@@ -66,10 +66,10 @@ export default function BootSequence({ children }: { children: React.ReactNode }
                         className="mb-1 animate-[fadeIn_0.15s_ease-in]"
                         style={{
                             color: line.text.includes("[OK]")
-                                ? "#ff6b00"
+                                ? "#ff7f00"
                                 : line.text.includes("WELCOME")
                                     ? "#ffcc00"
-                                    : "#ff3333",
+                                    : "#ff4444",
                             textShadow: line.text.includes("WELCOME")
                                 ? "0 0 10px rgba(255,204,0,0.8), 0 0 20px rgba(255,204,0,0.4)"
                                 : "0 0 5px rgba(255,51,51,0.5)",
@@ -81,7 +81,7 @@ export default function BootSequence({ children }: { children: React.ReactNode }
 
                 {/* Blinking cursor */}
                 {visibleLines > 0 && visibleLines < bootLines.length && (
-                    <span className="inline-block w-2 h-4 bg-[#ff3333] animate-[blink_0.8s_step-end_infinite] ml-1" />
+                    <span className="inline-block w-2 h-4 bg-[#ff4444] animate-[blink_0.8s_step-end_infinite] ml-1" />
                 )}
             </div>
 

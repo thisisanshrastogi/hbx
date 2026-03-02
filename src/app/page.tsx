@@ -5,11 +5,11 @@ export default function Home() {
     <div className="h-full w-full flex flex-col items-center justify-center text-center px-4 pt-30">
 
       {/* Title */}
-      <h1 className="font-preandory text-3xl sm:text-4xl md:text-5xl tracking-[0.25em] text-[#ff6b00] glow-orange mb-2 float-up-1">
+      <h1 className="font-preandory text-3xl sm:text-4xl md:text-5xl tracking-[0.25em] text-[#ff7f00] glow-orange mb-2 float-up-1">
         HOW I BUILT X
       </h1>
 
-      <p className="text-xs sm:text-sm text-[#8c6e4a] tracking-[0.3em] mb-6 font-light uppercase float-up-2">
+      <p className="text-xs sm:text-sm text-[#a3a3a3] tracking-[0.3em] mb-6 font-light uppercase float-up-2">
         Speaker Series · GDG IIIT Kottayam
       </p>
 
@@ -20,7 +20,7 @@ export default function Home() {
 
       {/* Description card */}
       <div className="max-w-md w-full vintage-panel-inner p-5 text-left hover-lift float-up-4">
-        <p className="text-[#b89870] text-sm leading-relaxed">
+        <p className="text-[#d4d4d4] text-sm leading-relaxed">
           Deep dives with student creators who&apos;ve built remarkable things.
           Select an episode to explore the project, and submit
           your questions.
@@ -28,7 +28,7 @@ export default function Home() {
       </div>
 
       {/* Select prompt */}
-      <p className="mt-8 text-[10px] text-[#8c6e4a]/40 tracking-[0.2em] float-up-5">
+      <p className="mt-8 text-[10px] text-[#a3a3a3]/80 tracking-[0.2em] float-up-5">
         ← SELECT AN EPISODE TO BEGIN
       </p>
 

@@ -13,20 +13,20 @@
 }
 
 :root {
-  --background: #0d0a07;
-  --foreground: #e8dcc8;
-  --warm-cream: #f5ead6;
-  --warm-amber: #d4943a;
+  --background: #000000;
+  --foreground: #ffffff;
+  --warm-cream: #ffffff;
+  --warm-amber: #ea580c;
   --warm-orange: #ff6b00;
-  --warm-red: #ff3333;
-  --warm-brown: #5c3a1e;
-  --warm-tan: #b89870;
-  --warm-gold: #c9a84c;
-  --warm-sepia: #8c6e4a;
+  --warm-red: #ff4444;
+  --warm-brown: #525252;
+  --warm-tan: #a3a3a3;
+  --warm-gold: #ea580c;
+  --warm-sepia: #a3a3a3;
   --neon-red: #ff3333;
   --neon-orange: #ff6b00;
-  --dim-surface: rgba(20, 15, 8, 0.85);
-  --border-warm: rgba(255, 107, 0, 0.15);
+  --dim-surface: rgba(15, 15, 15, 0.9);
+  --border-warm: rgba(255, 127, 0, 0.4);
 }
 
 @theme inline {
@@ -49,7 +49,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(20, 15, 8, 0.5);
+  background: rgba(10, 10, 10, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -102,7 +102,7 @@ body {
 
 .vintage-panel-inner {
   border: 1px solid rgba(180, 140, 80, 0.12);
-  background: rgba(13, 10, 7, 0.6);
+  background: rgba(5, 5, 5, 0.6);
   border-radius: 6px;
 }
 
@@ -373,7 +373,7 @@ body {
   height: 12px;
   border-radius: 50%;
   border: 2px solid rgba(180, 140, 80, 0.4);
-  background: radial-gradient(circle at 40% 35%, rgba(180, 140, 80, 0.3), rgba(13, 10, 7, 0.8));
+  background: radial-gradient(circle at 40% 35%, rgba(180, 140, 80, 0.3), rgba(5, 5, 5, 0.8));
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
 }
 

@@ -113,8 +113,8 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
 
     if (loading) {
         return (
-            <div className="p-8 text-[#d4943a] text-sm flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-[#d4943a] soft-pulse" />
+            <div className="p-8 text-[#ea580c] text-sm flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#ea580c] soft-pulse" />
                 Loading episode...
             </div>
         );
@@ -123,8 +123,8 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
     if (!session) {
         return (
             <div className="p-8 text-sm">
-                <span className="text-[#a83232]">Episode not found.</span>
-                <span className="text-[#8c6e4a] ml-2">This session may have been removed.</span>
+                <span className="text-[#ff4444]">Episode not found.</span>
+                <span className="text-[#a3a3a3] ml-2">This session may have been removed.</span>
             </div>
         );
     }
@@ -139,7 +139,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-5">
                     {/* Speaker photo — vintage circular frame */}
                     <div className="relative w-28 h-28 shrink-0">
-                        <div className="absolute inset-0 rounded-full border-2 border-[#ff3333]/25" />
+                        <div className="absolute inset-0 rounded-full border-2 border-[#ff4444]/25" />
                         <div className="absolute inset-1 rounded-full overflow-hidden">
                             {session.imageUrl ? (
                                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -159,27 +159,27 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                             )}
                         </div>
                         {/* Record grooves around photo */}
-                        <div className="absolute -inset-1 rounded-full border border-[#8c6e4a]/8" />
-                        <div className="absolute -inset-2 rounded-full border border-[#8c6e4a]/5" />
+                        <div className="absolute -inset-1 rounded-full border border-[#a3a3a3]/8" />
+                        <div className="absolute -inset-2 rounded-full border border-[#a3a3a3]/5" />
                     </div>
 
                     <div className="text-center sm:text-left flex-1">
-                        <h1 className="text-2xl sm:text-3xl font-semibold text-[#e8dcc8] tracking-wider mb-1" style={{ fontFamily: 'var(--font-display), sans-serif' }}>
+                        <h1 className="text-2xl sm:text-3xl font-semibold text-[#ffffff] tracking-wider mb-1" style={{ fontFamily: 'var(--font-display), sans-serif' }}>
                             {session.title}
                         </h1>
-                        <h2 className="text-sm text-[#ff6b00] glow-orange tracking-[0.15em] mb-3">
+                        <h2 className="text-sm text-[#ff7f00] glow-orange tracking-[0.15em] mb-3">
                             with {session.speakerName}
                         </h2>
 
                         {/* Meta tags — warm pill style */}
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[10px] tracking-wider">
-                            <span className="px-2.5 py-1 rounded-full border border-[#d4943a]/20 text-[#b89870] bg-[#d4943a]/5">
+                            <span className="px-2.5 py-1 rounded-full border border-[#ea580c]/20 text-[#d4d4d4] bg-[#ea580c]/5">
                                 {session.venue}
                             </span>
-                            <span className="px-2.5 py-1 rounded-full border border-[#d4943a]/20 text-[#b89870] bg-[#d4943a]/5">
+                            <span className="px-2.5 py-1 rounded-full border border-[#ea580c]/20 text-[#d4d4d4] bg-[#ea580c]/5">
                                 {session.time}
                             </span>
-                            <span className="px-2.5 py-1 rounded-full border border-[#d4943a]/20 text-[#b89870] bg-[#d4943a]/5">
+                            <span className="px-2.5 py-1 rounded-full border border-[#ea580c]/20 text-[#d4d4d4] bg-[#ea580c]/5">
                                 {session.date}
                             </span>
                         </div>
@@ -190,21 +190,21 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
 
                 {/* Project Details */}
                 <div className="stagger-2">
-                    <div className="text-[10px] text-[#8c6e4a]/60 tracking-[0.2em] mb-2 uppercase">The Project</div>
-                    <h3 className="text-lg font-semibold text-[#e8dcc8] tracking-wider mb-2" style={{ fontFamily: 'var(--font-display), sans-serif' }}>
+                    <div className="text-[10px] text-[#a3a3a3] tracking-[0.2em] mb-2 uppercase">The Project</div>
+                    <h3 className="text-lg font-semibold text-[#ffffff] tracking-wider mb-2" style={{ fontFamily: 'var(--font-display), sans-serif' }}>
                         {session.projectTitle}
                     </h3>
-                    <p className="text-[#b89870] text-sm leading-relaxed mb-5">
+                    <p className="text-[#d4d4d4] text-sm leading-relaxed mb-5">
                         {session.projectDescription}
                     </p>
 
                     {/* Key Features */}
                     <div className="vintage-panel-inner p-4">
-                        <div className="text-[10px] text-[#8c6e4a]/60 tracking-[0.2em] mb-3 uppercase">Key Features</div>
+                        <div className="text-[10px] text-[#a3a3a3] tracking-[0.2em] mb-3 uppercase">Key Features</div>
                         <ul className="space-y-2.5 text-sm">
                             {session.keyFeatures?.map((feature: string, i: number) => (
-                                <li key={i} className="flex items-start gap-3 text-[#b89870]">
-                                    <span className="text-[#ff6b00] shrink-0 mt-0.5">◆</span>
+                                <li key={i} className="flex items-start gap-3 text-[#d4d4d4]">
+                                    <span className="text-[#ff7f00] shrink-0 mt-0.5">◆</span>
                                     <span>{feature}</span>
                                 </li>
                             ))}
@@ -218,9 +218,9 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                 <div className="flex-1 vintage-panel p-5 flex flex-col">
 
                     {/* Panel header */}
-                    <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-[#d4943a]/10">
-                        <div className="w-2 h-2 rounded-full bg-[#ff3333] soft-pulse" />
-                        <span className="text-[11px] text-[#ff6b00] tracking-[0.2em] uppercase font-medium">
+                    <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-[#ea580c]/10">
+                        <div className="w-2 h-2 rounded-full bg-[#ff4444] soft-pulse" />
+                        <span className="text-[11px] text-[#ff7f00] tracking-[0.2em] uppercase font-medium">
                             Ask a Question
                         </span>
                     </div>
@@ -228,8 +228,8 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                     {user ? (
                         session.isActive === false ? (
                             <div className="flex-1 flex flex-col items-center justify-center text-center p-6">
-                                <Lock size={24} className="text-[#8c6e4a]/40 mb-3" />
-                                <p className="text-[#8c6e4a] text-xs tracking-wider max-w-[250px] leading-relaxed">
+                                <Lock size={24} className="text-[#a3a3a3]/80 mb-3" />
+                                <p className="text-[#a3a3a3] text-xs tracking-wider max-w-[250px] leading-relaxed">
                                     Questions for this episode have been closed.
                                 </p>
                             </div>
@@ -241,20 +241,20 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                                         value={question}
                                         onChange={(e) => setQuestion(e.target.value)}
                                         placeholder="What would you like to ask the speaker?"
-                                        className="w-full h-full min-h-[120px] bg-[#0d0a07]/60 border border-[#5c3a1e]/30 rounded-lg p-4 text-[#e8dcc8] text-sm focus:outline-none focus:border-[#d4943a]/40 transition-all resize-none placeholder:text-[#8c6e4a]/40"
+                                        className="w-full h-full min-h-[120px] bg-[#000000] border border-[#525252]/30 rounded-lg p-4 text-[#ffffff] text-sm focus:outline-none focus:border-[#ea580c]/80 transition-all resize-none placeholder:text-[#a3a3a3]/80"
                                         style={{ fontFamily: 'var(--font-display), sans-serif' }}
                                         required
                                     />
                                 </div>
 
                                 <div className="flex items-center justify-between mt-1">
-                                    <span className="text-[10px] text-[#8c6e4a]/60 tracking-wider">
-                                        Asking as <span className="text-[#d4943a]">{randomName}</span>
+                                    <span className="text-[10px] text-[#a3a3a3] tracking-wider">
+                                        Asking as <span className="text-[#ea580c]">{randomName}</span>
                                     </span>
                                     <button
                                         type="submit"
                                         disabled={isSubmitted || !question.trim()}
-                                        className="flex items-center gap-2 px-4 py-2 bg-[#ff3333] hover:bg-[#ff5555] text-white text-xs font-semibold tracking-[0.1em] rounded-md transition-all shadow-[0_2px_12px_rgba(255,51,51,0.2)] hover:shadow-[0_2px_20px_rgba(255,51,51,0.3)] disabled:opacity-40 disabled:cursor-not-allowed"
+                                        className="flex items-center gap-2 px-4 py-2 bg-[#ff4444] hover:bg-[#ff5555] text-white text-xs font-semibold tracking-[0.1em] rounded-md transition-all shadow-[0_2px_12px_rgba(255,51,51,0.2)] hover:shadow-[0_2px_20px_rgba(255,51,51,0.3)] disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         {isSubmitted ? (
                                             <span>✓ Sent!</span>
@@ -268,19 +268,19 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                     ) : (
                         <div className="flex-1 flex flex-col items-center justify-center text-center">
                             {authLoading ? (
-                                <div className="flex items-center gap-2 text-xs text-[#d4943a]">
-                                    <div className="w-2 h-2 rounded-full bg-[#ff6b00] soft-pulse" />
+                                <div className="flex items-center gap-2 text-xs text-[#ea580c]">
+                                    <div className="w-2 h-2 rounded-full bg-[#ff7f00] soft-pulse" />
                                     Connecting...
                                 </div>
                             ) : (
                                 <>
-                                    <ShieldAlert size={24} className="text-[#8c6e4a]/40 mb-3" />
-                                    <p className="text-xs text-[#8c6e4a] mb-5 max-w-xs leading-relaxed tracking-wider">
+                                    <ShieldAlert size={24} className="text-[#a3a3a3]/80 mb-3" />
+                                    <p className="text-xs text-[#a3a3a3] mb-5 max-w-xs leading-relaxed tracking-wider">
                                         Sign in with your college account to ask questions.
                                     </p>
                                     <button
                                         onClick={signInWithGoogle}
-                                        className="px-6 py-2.5 bg-[#ff6b00] text-white hover:bg-[#ff8533] transition-colors rounded-md text-xs font-semibold tracking-[0.1em] shadow-[0_2px_12px_rgba(255,107,0,0.2)]"
+                                        className="px-6 py-2.5 bg-[#ff7f00] text-white hover:bg-[#ff8533] transition-colors rounded-md text-xs font-semibold tracking-[0.1em] shadow-[0_2px_12px_rgba(255,107,0,0.2)]"
                                     >
                                         SIGN IN WITH GOOGLE
                                     </button>
@@ -293,14 +293,14 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                     {user && userQuestions.length > 0 && (
                         <div className="mt-4 pt-4 flex-1 flex flex-col min-h-0">
                             <div className="warm-divider mb-4" />
-                            <div className="text-[10px] text-[#8c6e4a]/60 tracking-[0.2em] mb-3 shrink-0 uppercase">
+                            <div className="text-[10px] text-[#a3a3a3] tracking-[0.2em] mb-3 shrink-0 uppercase">
                                 Your Questions
                             </div>
                             <div className="flex-1 overflow-y-auto pr-2 space-y-2">
                                 {userQuestions.map((q) => (
                                     <div key={q.id} className="vintage-panel-inner p-3 text-xs">
                                         <div className="flex justify-between items-start mb-1.5">
-                                            <span className="text-[#8c6e4a]/50 text-[10px]">#{q.id.slice(0, 6)}</span>
+                                            <span className="text-[#a3a3a3]/90 text-[10px]">#{q.id.slice(0, 6)}</span>
                                             <span className={`text-[9px] px-2 py-0.5 rounded-full tracking-wider
                                                 ${q.status === 'Approved' ? 'badge-approved'
                                                     : q.status === 'Rejected' ? 'badge-rejected'
@@ -308,7 +308,7 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                                                 {q.status}
                                             </span>
                                         </div>
-                                        <p className="text-[#b89870]">{q.text}</p>
+                                        <p className="text-[#d4d4d4]">{q.text}</p>
                                     </div>
                                 ))}
                             </div>
@@ -319,19 +319,19 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                     {approvedQuestions.length > 0 && (
                         <div className="mt-4 pt-4 flex-1 flex flex-col min-h-0">
                             <div className="warm-divider mb-4" />
-                            <div className="text-[10px] text-[#6dbe6d]/60 tracking-[0.2em] mb-3 shrink-0 flex items-center gap-2 uppercase">
+                            <div className="text-[10px] text-[#6dbe6d] tracking-[0.2em] mb-3 shrink-0 flex items-center gap-2 uppercase">
                                 <div className="w-1.5 h-1.5 rounded-full bg-[#6dbe6d] soft-pulse" />
                                 Community Questions
                             </div>
                             <div className="flex-1 overflow-y-auto pr-2 space-y-2 mb-2">
                                 {approvedQuestions.map((q) => (
-                                    <div key={q.id} className="badge-approved rounded-lg p-3 text-xs">
+                                    <div key={q.id} className="badge-approved rounded-lg p-3">
                                         <div className="mb-1.5">
-                                            <span className="font-medium text-[#6dbe6d] text-[10px] tracking-wider">
+                                            <span className="font-semibold text-[#6dbe6d] text-[11px] tracking-wider uppercase">
                                                 {q.userName || "Anonymous"}
                                             </span>
                                         </div>
-                                        <p className="text-[#b89870]">{q.text}</p>
+                                        <p className="text-white text-sm font-medium">{q.text}</p>
                                     </div>
                                 ))}
                             </div>
